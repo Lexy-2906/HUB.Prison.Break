@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISON BREAK · JEU #07 — VRAI OU FAUX (5 SAISONS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050709;
+      --panel: rgba(11, 15, 20, 0.94);
+      --panel-alt: rgba(17, 23, 30, 0.96);
+      --line: rgba(216, 173, 94, 0.24);
+      --steel: rgba(120, 145, 168, 0.26);
+      --amber: #e2a84b;
+      --crimson: #e13646;
+      --emerald: #22c55e;
+      --sky: #569cd6;
+      --text: #f1f5f9;
+      --muted: #8b9bb0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(35, 25, 14, 0.5) 0%, rgba(8, 11, 15, 0.96) 55%, #040507 100%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 998;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.55s steps(4) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, -1%); }
+      50% { transform: translate(1%, 2%); }
+      75% { transform: translate(-1%, 1%); }
+      100% { transform: translate(2%, -2%); }
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 997;
+      background: radial-gradient(circle at center, transparent 60%, rgba(2, 3, 5, 0.9) 100%);
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 996;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 20px 32px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .game-badge {
+      width: 50px;
+      height: 50px;
+      border: 1.5px solid var(--amber);
+      background: rgba(226, 168, 75, 0.1);
+      display: grid;
+      place-items: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--amber);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--crimson);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 3px;
+      margin: 2px 0 0;
+      line-height: 1;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      background: var(--panel-alt);
+      border: 1px solid var(--steel);
+      color: var(--text);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: 0.2s;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .hud-btn.hub {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .dev-sig {
+      background: linear-gradient(90deg, rgba(226, 168, 75, 0.16), rgba(17, 23, 30, 0.95));
+      border: 1px solid rgba(226, 168, 75, 0.55);
+      color: var(--amber);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    /* ACCUEIL */
+    .home-panel {
+      max-width: 1020px;
+      margin: 24px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .home-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5.5vw, 54px);
+      letter-spacing: 3px;
+      margin: 8px 0 12px;
+      line-height: 0.98;
+    }
+
+    .home-intro {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      border-left: 3px solid var(--amber);
+      padding-left: 18px;
+      margin-bottom: 26px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .info-card {
+      background: rgba(15, 21, 28, 0.9);
+      border: 1px solid var(--steel);
+      padding: 18px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .info-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .info-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .info-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* BARRE DES 20 MANCHES */
+    .rounds-strip {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .round-seg {
+      height: 10px;
+      background: #141c24;
+      border: 1px solid #293645;
+      transform: skewX(-18deg);
+      transition: 0.25s;
+    }
+
+    .round-seg.good { background: var(--emerald); border-color: var(--emerald); }
+    .round-seg.bad { background: var(--crimson); border-color: var(--crimson); }
+    .round-seg.now { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+    /* BANDEAU STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-size: 18px;
+      color: var(--amber);
+    }
+
+    /* GRILLE DE JEU */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      background: var(--panel-alt);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--steel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+    }
+
+    .question-area {
+      padding: 24px 22px 26px;
+    }
+
+    .live-banner {
+      background: rgba(226, 168, 75, 0.12);
+      border: 1px solid rgba(226, 168, 75, 0.65);
+      color: var(--amber);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    .season-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: #93c5fd;
+      background: rgba(86, 156, 214, 0.14);
+      border: 1px solid rgba(86, 156, 214, 0.4);
+      padding: 5px 11px;
+      margin-bottom: 12px;
+    }
+
+    .statement-box {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.25;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 4px solid var(--amber);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tf-btn {
+      background: #0e141c;
+      border: 1.5px solid #2a394a;
+      color: #fff;
+      padding: 22px 18px;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #151f2b;
+    }
+
+    .tf-btn.true-btn.selected {
+      border: 2px solid var(--emerald);
+      background: rgba(34, 197, 94, 0.16);
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.22);
+    }
+
+    .tf-btn.false-btn.selected {
+      border: 2px solid var(--crimson);
+      background: rgba(225, 54, 70, 0.16);
+      box-shadow: 0 0 22px rgba(225, 54, 70, 0.22);
+    }
+
+    .tf-btn.reveal-correct {
+      border: 2px solid var(--emerald) !important;
+      background: rgba(34, 197, 94, 0.22) !important;
+    }
+
+    .tf-btn.reveal-wrong {
+      border: 2px solid var(--crimson) !important;
+      background: rgba(225, 54, 70, 0.22) !important;
+    }
+
+    .tf-btn:disabled {
+      cursor: default;
+    }
+
+    .tf-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .true-btn .tf-label { color: #4ade80; }
+    .false-btn .tf-label { color: #fb7185; }
+
+    .tf-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* COLONNE DROITE */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .action-hint {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: 0.2s;
+    }
+
+    .cta-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-amber { background: var(--amber); color: #140e04; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+
+    .explain-wrap { padding: 16px 18px; }
+    .explain-box {
+      background: #080c11;
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      min-height: 115px;
+    }
+
+    .explain-box.ok { border-left-color: var(--emerald); background: rgba(34, 197, 94, 0.09); }
+    .explain-box.ko { border-left-color: var(--crimson); background: rgba(225, 54, 70, 0.12); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .game-grid, .stats-row, .tf-grid, .info-grid { grid-template-columns: 1fr; }
+      .rounds-strip { grid-template-columns: repeat(10, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="game-badge">#07</div>
+        <div>
+          <div class="kicker">JEU N° 07 · INTÉGRALE DES 5 SAISONS · VRAI OU FAUX</div>
+          <h1>PRISON BREAK · VRAI OU FAUX</h1>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <a href="index.html" class="hud-btn hub">⌂ HUB DES JEUX</a>
+        <button type="button" class="hud-btn" id="audioBtn" onclick="toggleAudio()">AUDIO : ACTIF</button>
+        <button type="button" class="hud-btn" onclick="goHome()">↺ NOUVEAU TIRAGE</button>
+        <div class="dev-sig">DÉVELOPPÉ PAR LEXY.DEV</div>
+      </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section class="home-panel" id="homePanel">
+      <div class="kicker">BASE DE 100 QUESTIONS · 20 MANCHES TIRÉES AU HASARD</div>
+      <h2 class="home-title">LE GRAND VRAI OU FAUX DES 5 SAISONS</h2>
+      <p class="home-intro">
+        De l'incarcération à Fox River jusqu'à l'évasion d'Ogygia au Yémen, testez les connaissances de votre chat TikTok sur l'intégrale de <strong>Prison Break</strong>. Chaque partie pioche aléatoirement <strong>20 questions</strong> (10 Vrai et 10 Faux bien mélangés, sans longues séries identiques) parmi une banque de <strong>100 affirmations</strong>.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-tag">BANQUE · 100 AFFIRMATIONS</div>
+          <div class="info-heading">Équilibrage Vrai &amp; Faux</div>
+          <p class="info-desc">50 affirmations vraies et 50 affirmations fausses réparties sur les Saisons 1 à 5.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-tag">FORMAT · 20 MANCHES · LIVE LIBRE</div>
+          <div class="info-heading">Choix manuel à chaque manche</div>
+          <p class="info-desc">Sélectionne Vrai ou Faux après le vote du chat, sans présélection automatique ni chrono.</p>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn btn-amber" style="font-size:18px; padding:18px;" onclick="startQuiz()">
+        ▶ TIRER 20 QUESTIONS &amp; LANCER LE JEU #07
+      </button>
+    </section>
+
+    <!-- ÉCRAN DE JEU -->
+    <section id="quizPanel" class="hidden">
+      <div class="rounds-strip" id="roundsStrip"></div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span>MANCHE</span><strong id="roundStat">01 / 20</strong></div>
+        <div class="stat-box"><span>BONNES RÉPONSES</span><strong id="scoreStat" style="color:var(--emerald);">0</strong></div>
+        <div class="stat-box"><span>SÉRIE EN COURS</span><strong id="streakStat" style="color:var(--sky);">0</strong></div>
+      </div>
+
+      <div class="game-grid">
+        <div class="panel">
+          <div class="panel-top">
+            <span id="topRoundLabel">MANCHE 01 / 20 · VRAI OU FAUX</span>
+            <span>BANQUE : 100 QUESTIONS</span>
+          </div>
+
+          <div class="question-area">
+            <div class="live-banner">⚡ VOTEZ VRAI OU FAUX DANS LE CHAT TIKTOK ⚡</div>
+            <div class="season-tag" id="seasonTag">SAISON 01</div>
+            <div class="statement-box" id="statementText">Chargement de l'affirmation...</div>
+
+            <div class="tf-grid">
+              <button type="button" class="tf-btn true-btn" id="btnTrue" onclick="chooseTF(true)">
+                <div class="tf-label">VRAI</div>
+                <div class="tf-sub">L'AFFIRMATION EST EXACTE</div>
+              </button>
+
+              <button type="button" class="tf-btn false-btn" id="btnFalse" onclick="chooseTF(false)">
+                <div class="tf-label">FAUX</div>
+                <div class="tf-sub">L'AFFIRMATION EST ERRONÉE</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          <div class="panel">
+            <div class="panel-top">
+              <span>DÉCISION DU CHAT</span>
+              <span id="selectionStatus">AUCUN CHOIX</span>
+            </div>
+            <div class="action-body">
+              <p class="action-hint" id="actionHintText">
+                Clique sur <strong>VRAI</strong> ou <strong>FAUX</strong> selon le vote du chat pour activer la validation.
+              </p>
+              <button type="button" class="cta-btn btn-crimson" id="validateBtn" onclick="validateAnswer()" disabled>
+                VALIDER LA RÉPONSE →
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-top">
+              <span>VERDICT &amp; PRÉCISION</span>
+              <span id="verdictBadge">EN ATTENTE</span>
+            </div>
+            <div class="explain-wrap">
+              <div class="explain-box" id="explainBox">
+                Sélectionnez Vrai ou Faux selon le vote du chat, puis cliquez sur Valider pour découvrir la réponse et l'explication.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      // SAISON 1 (10 VRAI / 10 FAUX)
+      { s: 1, q: "Michael Scofield se fait tatouer les plans de Fox River sur le torse et les bras.", a: true, exp: "Vrai : les plans de la prison et du réseau sont cachés dans ses tatouages." },
+      { s: 1, q: "Lincoln Burrows a été condamné à mort pour le meurtre du frère de la vice-présidente.", a: true, exp: "Vrai : il est accusé du meurtre de Terence Steadman." },
+      { s: 1, q: "Sara Tancredi est la médecin-chef de l'infirmerie de Fox River.", a: true, exp: "Vrai : elle exerce à l'infirmerie de Fox River." },
+      { s: 1, q: "Fernando Sucre partage la cellule de Michael Scofield dès le début de la saison 1.", a: true, exp: "Vrai : Sucre est le compagnon de cellule de Michael." },
+      { s: 1, q: "John Abruzzi est le chef de la mafia de Chicago incarcéré à Fox River.", a: true, exp: "Vrai : Abruzzi dirige les travaux et organise l'avion de fuite." },
+      { s: 1, q: "Le directeur de Fox River dans la saison 1 s'appelle Henry Pope.", a: true, exp: "Vrai : Henry Pope est le directeur de Fox River." },
+      { s: 1, q: "Charles Westmoreland est l'ancien détenu surnommé D.B. Cooper.", a: true, exp: "Vrai : il révèle l'emplacement d'un butin caché dans l'Utah." },
+      { s: 1, q: "Le groupe des évadés de Fox River compte exactement 8 hommes.", a: true, exp: "Vrai : Michael, Lincoln, Sucre, T-Bag, Abruzzi, Tweener, Haywire et C-Note." },
+      { s: 1, q: "Michael simule un diabète de type 1 pour obtenir des doses d'insuline à l'infirmerie.", a: true, exp: "Vrai : cela lui permet d'accéder régulièrement à l'infirmerie." },
+      { s: 1, q: "C-Note est un ancien militaire incarcéré à Fox River.", a: true, exp: "Vrai : Benjamin Miles 'C-Note' Franklin a servi dans l'armée." },
+      { s: 1, q: "Veronica Donovan est l'ancienne petite amie de Michael Scofield.", a: false, exp: "Faux : Veronica était la petite amie de Lincoln Burrows." },
+      { s: 1, q: "L'évasion de Fox River a lieu en plein jour pendant l'heure de visite.", a: false, exp: "Faux : l'évasion se produit de nuit." },
+      { s: 1, q: "Brad Bellick est directeur de Fox River dès le début de la saison 1.", a: false, exp: "Faux : Bellick est le capitaine des gardiens de Fox River." },
+      { s: 1, q: "T-Bag s'évade de Fox River en s'attachant à Lincoln Burrows.", a: false, exp: "Faux : il s'attache avec des menottes à Michael Scofield." },
+      { s: 1, q: "Le tunnel d'évasion de Fox River débouche directement dans un métro souterrain.", a: false, exp: "Faux : il passe par les sous-sols et l'infirmerie pour rejoindre l'extérieur de la prison." },
+      { s: 1, q: "Haywire est l'ancien avocat de Lincoln Burrows.", a: false, exp: "Faux : Haywire est un détenu de Fox River ; l'avocat est Nick Savrinn." },
+      { s: 1, q: "LJ Burrows est le fils de Michael Scofield.", a: false, exp: "Faux : LJ est le fils de Lincoln Burrows." },
+      { s: 1, q: "John Abruzzi est le médecin de Fox River.", a: false, exp: "Faux : Abruzzi est un détenu lié à la mafia ; la médecin est Sara Tancredi." },
+      { s: 1, q: "La prison de Fox River se situe au Texas.", a: false, exp: "Faux : Fox River se situe dans l'Illinois." },
+      { s: 1, q: "David 'Tweener' Apolskis est le capitaine des gardiens de Fox River.", a: false, exp: "Faux : Tweener est un jeune détenu qui rejoint le groupe des évadés." },
+
+      // SAISON 2 (10 VRAI / 10 FAUX)
+      { s: 2, q: "L'agent spécial du FBI Alexander Mahone est chargé de traquer les évadés de Fox River.", a: true, exp: "Vrai : Mahone mène la traque fédérale dans la saison 2." },
+      { s: 2, q: "Alexander Mahone est capable de décrypter les tatouages de Michael Scofield.", a: true, exp: "Vrai : il analyse les indices et références cachés dans les tatouages." },
+      { s: 2, q: "L'argent caché par D.B. Cooper s'élève à 5 millions de dollars.", a: true, exp: "Vrai : les évadés recherchent ces 5 millions de dollars." },
+      { s: 2, q: "L'expression 'Bolshoi Booze' mène à des coordonnées au Nouveau-Mexique.", a: true, exp: "Vrai : elle désigne un point de rendez-vous près de Gila." },
+      { s: 2, q: "Paul Kellerman finit par se retourner contre l'Organisation et aide Lincoln et Sara.", a: true, exp: "Vrai : il témoigne et aide à faire éclater la vérité." },
+      { s: 2, q: "T-Bag s'empare du sac des 5 millions de dollars dans l'Utah.", a: true, exp: "Vrai : il parvient à dérober l'argent et fuit vers le sud." },
+      { s: 2, q: "En fin de saison 2, Michael et Lincoln tentent de fuir par bateau depuis le Panama.", a: true, exp: "Vrai : ils se retrouvent au Panama autour du yacht 'Christina Rose'." },
+      { s: 2, q: "Caroline Reynolds démissionne de la présidence des États-Unis dans la saison 2.", a: true, exp: "Vrai : elle quitte la présidence face au scandale." },
+      { s: 2, q: "Michael laisse des indices à Sara Tancredi via des origamis.", a: true, exp: "Vrai : Sara déchiffre les messages laissés par Michael." },
+      { s: 2, q: "La saison 2 s'achève avec Michael incarcéré à la prison de Sona.", a: true, exp: "Vrai : il se retrouve enfermé à Sona à la fin de la saison 2." },
+      { s: 2, q: "Brad Bellick reste capitaine des gardiens à Fox River pendant toute la saison 2.", a: false, exp: "Faux : il perd son poste et part chasser les évadés pour la prime." },
+      { s: 2, q: "John Abruzzi survit jusqu'au dernier épisode de la saison 2.", a: false, exp: "Faux : il est abattu lors d'une intervention policière au début de la saison 2." },
+      { s: 2, q: "Les 5 millions de dollars de D.B. Cooper sont cachés au fond d'un lac en Floride.", a: false, exp: "Faux : ils sont enterrés sous un garage dans l'Utah." },
+      { s: 2, q: "Terence Steadman est retrouvé mort dès le premier épisode de la saison 2.", a: false, exp: "Faux : il est retrouvé vivant caché dans le Montana." },
+      { s: 2, q: "Fernando Sucre part chercher Maricruz en Alaska durant la saison 2.", a: false, exp: "Faux : il part la retrouver au Mexique." },
+      { s: 2, q: "Alexander Mahone est un agent de la police municipale de Chicago sans lien avec le FBI.", a: false, exp: "Faux : Mahone est agent spécial du FBI." },
+      { s: 2, q: "Le yacht 'Christina Rose' se trouve au Canada à la fin de la saison 2.", a: false, exp: "Faux : l'action finale se déroule au Panama." },
+      { s: 2, q: "Bill Kim est un allié de Michael Scofield qui l'aide à s'innocenter.", a: false, exp: "Faux : Kim travaille pour l'Organisation et cherche à éliminer les cibles." },
+      { s: 2, q: "Lincoln Burrows est condamné à mort pour la seconde fois au Panama en fin de saison 2.", a: false, exp: "Faux : les preuves réunies permettent de l'innocenter avant la fin de la saison 2." },
+      { s: 2, q: "Sara Tancredi est la directrice du FBI dans la saison 2.", a: false, exp: "Faux : Sara est médecin et est traquée par l'Organisation." },
+
+      // SAISON 3 (10 VRAI / 10 FAUX)
+      { s: 3, q: "La prison de Sona est située au Panama.", a: true, exp: "Vrai : Sona est une prison située au Panama." },
+      { s: 3, q: "À l'intérieur de Sona, les détenus font régner leur propre loi sans gardiens à l'intérieur.", a: true, exp: "Vrai : les gardiens restent sur le périmètre et les miradors." },
+      { s: 3, q: "Lechero est le caïd qui dirige la cour de Sona au début de la saison 3.", a: true, exp: "Vrai : Lechero contrôle l'autorité dans la cour." },
+      { s: 3, q: "Le Cartel exige que Michael fasse évader James Whistler de Sona.", a: true, exp: "Vrai : c'est la mission imposée à Michael." },
+      { s: 3, q: "Alexander Mahone est également incarcéré à Sona dans la saison 3.", a: true, exp: "Vrai : Mahone se retrouve détenu à Sona." },
+      { s: 3, q: "Sammy est l'un des hommes influents et redoutables de Sona.", a: true, exp: "Vrai : Sammy s'oppose à Lechero et cherche le pouvoir." },
+      { s: 3, q: "Gretchen Morgan exerce une forte pression sur Lincoln et Michael dans la saison 3.", a: true, exp: "Vrai : Gretchen agit pour le Cartel." },
+      { s: 3, q: "T-Bag se trouve lui aussi à Sona durant la saison 3.", a: true, exp: "Vrai : T-Bag est incarcéré à Sona." },
+      { s: 3, q: "Sofia Lugo est la petite amie de James Whistler au début de la saison 3.", a: true, exp: "Vrai : Sofia est proche de Whistler et entre en contact avec Lincoln." },
+      { s: 3, q: "Une émeute et un incendie éclatent à Sona en fin de saison 3.", a: true, exp: "Vrai : l'incendie et le chaos accompagnent l'évasion." },
+      { s: 3, q: "La prison de Sona se situe en Islande.", a: false, exp: "Faux : Sona est au Panama." },
+      { s: 3, q: "La saison 3 compte 22 épisodes complets.", a: false, exp: "Faux : la saison 3 compte 13 épisodes." },
+      { s: 3, q: "À Sona, les gardes patrouillent armés dans chaque couloir de cellules.", a: false, exp: "Faux : l'intérieur de la prison est laissé aux détenus." },
+      { s: 3, q: "James Whistler est le nouveau directeur officiel de la prison de Sona.", a: false, exp: "Faux : Whistler est un détenu que Michael doit faire évader." },
+      { s: 3, q: "Lechero est le frère de Lincoln Burrows.", a: false, exp: "Faux : Lechero est le caïd de Sona, sans lien familial avec Lincoln." },
+      { s: 3, q: "Brad Bellick n'apparaît jamais dans la saison 3.", a: false, exp: "Faux : Bellick est lui aussi enfermé à Sona." },
+      { s: 3, q: "Les gardes des miradors de Sona n'ont pas le droit de tirer.", a: false, exp: "Faux : ils surveillent le périmètre et font feu sur les intrus ou évadés." },
+      { s: 3, q: "L'évasion de Sona se déroule en plein midi sous un ciel sans nuage.", a: false, exp: "Faux : elle a lieu de nuit sous la pluie / l'orage." },
+      { s: 3, q: "McGrady est un garde fédéral américain en mission à Sona.", a: false, exp: "Faux : McGrady est un jeune détenu de Sona." },
+      { s: 3, q: "Alexander Mahone est le chef du Cartel dans la saison 3.", a: false, exp: "Faux : Mahone est codétenu à Sona." },
+
+      // SAISON 4 (10 VRAI / 10 FAUX)
+      { s: 4, q: "L'objectif principal de la saison 4 est de récupérer un dispositif appelé Scylla.", a: true, exp: "Vrai : Scylla est l'objectif central de l'équipe." },
+      { s: 4, q: "Don Self est l'agent fédéral qui recrute Michael et l'équipe dans la saison 4.", a: true, exp: "Vrai : Don Self monte l'opération contre l'Organisation." },
+      { s: 4, q: "Roland Glenn est un informaticien intégré à l'équipe au début de la saison 4.", a: true, exp: "Vrai : Roland travaille sur le décryptage et la copie de Scylla." },
+      { s: 4, q: "Le Général Jonathan Krantz est l'un des chefs de l'Organisation dans la saison 4.", a: true, exp: "Vrai : le Général Krantz dirige l'Organisation." },
+      { s: 4, q: "Sara Tancredi réapparaît vivante dans la saison 4.", a: true, exp: "Vrai : Sara est vivante et rejoint l'équipe." },
+      { s: 4, q: "Christina Scofield est la mère biologique de Michael, mais pas celle de Lincoln.", a: true, exp: "Vrai : Lincoln n'a pas la même mère biologique que Michael." },
+      { s: 4, q: "T-Bag usurpe une identité et dirige la société 'Gate' dans la saison 4.", a: true, exp: "Vrai : il se fait passer pour Cole Pfeiffer à la tête de Gate." },
+      { s: 4, q: "La saison 4 se déroule principalement à Los Angeles.", a: true, exp: "Vrai : la plupart des missions ont lieu à Los Angeles." },
+      { s: 4, q: "Don Self finit par trahir l'équipe pour revendre Scylla.", a: true, exp: "Vrai : Self se retourne contre le groupe." },
+      { s: 4, q: "Le téléfilm 'The Final Break' prolonge la conclusion de la saison 4.", a: true, exp: "Vrai : il conclut l'arc de la saison 4 autour de Sara." },
+      { s: 4, q: "Scylla est une simple clé USB contenant une chanson.", a: false, exp: "Faux : Scylla est un système contenant des données stratégiques majeures de l'Organisation." },
+      { s: 4, q: "Lincoln Burrows devient le président des États-Unis à la fin de la saison 4.", a: false, exp: "Faux : Lincoln ne devient pas président." },
+      { s: 4, q: "La saison 4 se déroule entièrement en prison à Fox River.", a: false, exp: "Faux : l'équipe opère à l'extérieur, principalement à Los Angeles." },
+      { s: 4, q: "Alexander Mahone refuse toute coopération avec Michael dans la saison 4.", a: false, exp: "Faux : Mahone fait équipe avec Michael et le groupe." },
+      { s: 4, q: "Don Self reste loyal envers Michael et l'équipe jusqu'au dernier épisode.", a: false, exp: "Faux : il trahit le groupe pour tenter de revendre Scylla." },
+      { s: 4, q: "Scylla s'ouvre avec une seule clé de voiture.", a: false, exp: "Faux : l'accès repose sur plusieurs cartes d'accès." },
+      { s: 4, q: "Paul Kellerman n'apparaît jamais dans la saison 4.", a: false, exp: "Faux : Kellerman réapparaît en fin de saison 4." },
+      { s: 4, q: "Fernando Sucre est le chef de l'Organisation dans la saison 4.", a: false, exp: "Faux : Sucre aide Michael et l'équipe." },
+      { s: 4, q: "Roland Glenn est le frère de Sara Tancredi.", a: false, exp: "Faux : Roland est un informaticien recruté pour l'opération Scylla." },
+      { s: 4, q: "La saison 4 compte 50 épisodes.", a: false, exp: "Faux : la saison 4 compte 22 épisodes (plus 2 épisodes spéciaux 'The Final Break')." },
+
+      // SAISON 5 (10 VRAI / 10 FAUX)
+      { s: 5, q: "La saison 5 se déroule en grande partie au Yémen.", a: true, exp: "Vrai : Lincoln et C-Note se rendent au Yémen." },
+      { s: 5, q: "Dans la saison 5, Michael est détenu à la prison d'Ogygia.", a: true, exp: "Vrai : Ogygia est la prison où se trouve Michael." },
+      { s: 5, q: "L'identité sous laquelle Michael est connu dans la saison 5 est 'Kaniel Outis'.", a: true, exp: "Vrai : 'Kaniel Outis' est l'identité liée à Michael dans la saison 5." },
+      { s: 5, q: "Lincoln Burrows et C-Note partent ensemble au Yémen.", a: true, exp: "Vrai : C-Note accompagne Lincoln au Yémen." },
+      { s: 5, q: "Whip est un jeune détenu proche de Michael à Ogygia.", a: true, exp: "Vrai : David 'Whip' Martin est un allié de Michael." },
+      { s: 5, q: "La saison 5 compte 9 épisodes.", a: true, exp: "Vrai : cette saison compte 9 épisodes." },
+      { s: 5, q: "Poseidon est le nom de code de l'adversaire qui a manipulé Michael.", a: true, exp: "Vrai : Poseidon est l'ennemi central de la saison 5." },
+      { s: 5, q: "T-Bag reçoit une prothèse de main avancée dans la saison 5.", a: true, exp: "Vrai : une main bionique / prothèse lui est remise." },
+      { s: 5, q: "Sheba aide Lincoln et C-Note au Yémen.", a: true, exp: "Vrai : Sheba leur prête assistance sur place." },
+      { s: 5, q: "Mike est le fils de Michael Scofield et Sara Tancredi.", a: true, exp: "Vrai : Mike est leur fils." },
+      { s: 5, q: "La saison 5 se déroule principalement au Japon.", a: false, exp: "Faux : l'action principale se situe au Yémen." },
+      { s: 5, q: "La prison de la saison 5 s'appelle Fox River.", a: false, exp: "Faux : la prison s'appelle Ogygia." },
+      { s: 5, q: "Dans la saison 5, Michael se fait appeler 'Lechero'.", a: false, exp: "Faux : il est connu sous le nom de 'Kaniel Outis'." },
+      { s: 5, q: "Alexander Mahone est le directeur de la prison d'Ogygia.", a: false, exp: "Faux : Mahone n'est pas le directeur d'Ogygia." },
+      { s: 5, q: "La saison 5 compte 30 épisodes.", a: false, exp: "Faux : la saison 5 compte 9 épisodes." },
+      { s: 5, q: "Sara Tancredi n'apparaît jamais dans la saison 5.", a: false, exp: "Faux : Sara est bien présente dans la saison 5." },
+      { s: 5, q: "Lincoln Burrows reste à Washington et ne voyage jamais au Yémen.", a: false, exp: "Faux : Lincoln se rend au Yémen pour retrouver Michael." },
+      { s: 5, q: "T-Bag perd ses deux jambes dans la saison 5.", a: false, exp: "Faux : il reçoit une prothèse de main." },
+      { s: 5, q: "Dans la saison 5, on apprend que Michael est mort d'une crise cardiaque dans un avion.", a: false, exp: "Faux : Michael est en réalité vivant et emprisonné à Ogygia au Yémen." },
+      { s: 5, q: "Fernando Sucre n'apparaît pas du tout dans la saison 5.", a: false, exp: "Faux : Sucre apparaît pour aider l'équipe." }
+    ];
+
+    let sessionQuestions = [];
+    let currentIdx = 0;
+    let selectedAnswer = null;
+    let score = 0;
+    let streak = 0;
+    let results = [];
+    let answered = false;
+
+    let audioOn = true;
+    let audioCtx = null;
+
+    function tone(freq = 540, dur = 0.08, type = "sine") {
+      if (!audioOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.getElementById("audioBtn").textContent = audioOn ? "AUDIO : ACTIF" : "AUDIO : MUET";
+      if (audioOn) tone(660, 0.1);
+    }
+
+    function goHome() {
+      document.getElementById("quizPanel").classList.add("hidden");
+      document.getElementById("homePanel").classList.remove("hidden");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom20() {
+      const truePool = shuffleArray(QUESTION_BANK.filter(item => item.a === true)).slice(0, 10);
+      const falsePool = shuffleArray(QUESTION_BANK.filter(item => item.a === false)).slice(0, 10);
+      const mixed = [];
+
+      while (truePool.length > 0 || falsePool.length > 0) {
+        const lastTwo = mixed.slice(-2);
+        const allTrue = lastTwo.length === 2 && lastTwo.every(x => x.a === true);
+        const allFalse = lastTwo.length === 2 && lastTwo.every(x => x.a === false);
+
+        const canPickTrue = truePool.length > 0 && !allTrue;
+        const canPickFalse = falsePool.length > 0 && !allFalse;
+
+        if (canPickTrue && canPickFalse) {
+          if (Math.random() < 0.5) mixed.push(truePool.pop());
+          else mixed.push(falsePool.pop());
+        } else if (canPickTrue) {
+          mixed.push(truePool.pop());
+        } else if (canPickFalse) {
+          mixed.push(falsePool.pop());
+        } else {
+          if (truePool.length > 0) mixed.push(truePool.pop());
+          else if (falsePool.length > 0) mixed.push(falsePool.pop());
+        }
+      }
+
+      return mixed;
+    }
+
+    function startQuiz() {
+      sessionQuestions = pickRandom20();
+      currentIdx = 0;
+      score = 0;
+      streak = 0;
+      results = new Array(20).fill(null);
+
+      document.getElementById("scoreStat").textContent = "0";
+      document.getElementById("streakStat").textContent = "0";
+
+      document.getElementById("homePanel").classList.add("hidden");
+      document.getElementById("quizPanel").classList.remove("hidden");
+      tone(760, 0.14, "triangle");
+      loadRound();
+    }
+
+    function renderStrip() {
+      const strip = document.getElementById("roundsStrip");
+      strip.innerHTML = "";
+      for (let i = 0; i < 20; i++) {
+        const seg = document.createElement("div");
+        let cls = "round-seg";
+        if (results[i] === true) cls += " good";
+        else if (results[i] === false) cls += " bad";
+        if (i === currentIdx && currentIdx < 20) cls += " now";
+        seg.className = cls;
+        strip.appendChild(seg);
+      }
+    }
+
+    function loadRound() {
+      const item = sessionQuestions[currentIdx];
+      answered = false;
+      selectedAnswer = null;
+
+      document.getElementById("roundStat").textContent = `${String(currentIdx + 1).padStart(2, "0")} / 20`;
+      document.getElementById("topRoundLabel").textContent = `MANCHE ${String(currentIdx + 1).padStart(2, "0")} / 20 · VRAI OU FAUX`;
+      document.getElementById("seasonTag").textContent = `SAISON 0${item.s}`;
+      document.getElementById("statementText").textContent = item.q;
+
+      const btnTrue = document.getElementById("btnTrue");
+      const btnFalse = document.getElementById("btnFalse");
+      btnTrue.disabled = false;
+      btnFalse.disabled = false;
+      btnTrue.className = "tf-btn true-btn";
+      btnFalse.className = "tf-btn false-btn";
+
+      document.getElementById("selectionStatus").textContent = "AUCUN CHOIX";
+      document.getElementById("actionHintText").innerHTML = "Clique sur <strong>VRAI</strong> ou <strong>FAUX</strong> selon le vote du chat pour activer la validation.";
+      document.getElementById("verdictBadge").textContent = "EN ATTENTE";
+      document.getElementById("verdictBadge").style.color = "var(--amber)";
+
+      const box = document.getElementById("explainBox");
+      box.className = "explain-box";
+      box.textContent = "Aucun choix sélectionné pour le moment. Clique sur VRAI ou FAUX, puis valide ta réponse.";
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.onclick = validateAnswer;
+      valBtn.disabled = true;
+      valBtn.textContent = "VALIDER LA RÉPONSE →";
+
+      renderStrip();
+    }
+
+    function chooseTF(val) {
+      if (answered) return;
+      selectedAnswer = val;
+
+      document.getElementById("btnTrue").classList.toggle("selected", val === true);
+      document.getElementById("btnFalse").classList.toggle("selected", val === false);
+
+      const label = val ? "VRAI" : "FAUX";
+      document.getElementById("selectionStatus").textContent = `CHOIX : ${label}`;
+      document.getElementById("actionHintText").innerHTML = `Choix sélectionné : <strong>${label}</strong>. Clique sur Valider pour révéler le verdict.`;
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.disabled = false;
+      valBtn.textContent = `VALIDER ${label} →`;
+      tone(620, 0.05);
+    }
+
+    function validateAnswer() {
+      if (answered || selectedAnswer === null) return;
+      answered = true;
+
+      const item = sessionQuestions[currentIdx];
+      const isRight = selectedAnswer === item.a;
+      results[currentIdx] = isRight;
+
+      if (isRight) {
+        score++;
+        streak++;
+        tone(680, 0.18, "triangle");
+      } else {
+        streak = 0;
+        tone(220, 0.25, "sawtooth");
+      }
+
+      document.getElementById("scoreStat").textContent = String(score);
+      document.getElementById("streakStat").textContent = String(streak);
+
+      const btnTrue = document.getElementById("btnTrue");
+      const btnFalse = document.getElementById("btnFalse");
+      btnTrue.disabled = true;
+      btnFalse.disabled = true;
+
+      if (item.a === true) {
+        btnTrue.classList.add("reveal-correct");
+        if (!isRight) btnFalse.classList.add("reveal-wrong");
+      } else {
+        btnFalse.classList.add("reveal-correct");
+        if (!isRight) btnTrue.classList.add("reveal-wrong");
+      }
+
+      const box = document.getElementById("explainBox");
+      box.className = "explain-box " + (isRight ? "ok" : "ko");
+      box.textContent = `${isRight ? "✓ BONNE RÉPONSE !" : "✕ MAUVAISE RÉPONSE."} ${item.exp}`;
+
+      document.getElementById("verdictBadge").textContent = isRight ? "VALIDÉ" : "RATÉ";
+      document.getElementById("verdictBadge").style.color = isRight ? "var(--emerald)" : "var(--crimson)";
+      document.getElementById("selectionStatus").textContent = "CORRIGÉ";
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.textContent = currentIdx < 19 ? "MANCHE SUIVANTE →" : "VOIR LE SCORE FINAL →";
+      valBtn.onclick = nextStep;
+      renderStrip();
+    }
+
+    function nextStep() {
+      if (currentIdx < 19) {
+        currentIdx++;
+        loadRound();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById("topRoundLabel").textContent = "FIN DU JEU #07 · BILAN SUR 20 MANCHES";
+      document.getElementById("seasonTag").textContent = "INTÉGRALE SAISONS 1 À 5";
+      document.getElementById("statementText").textContent = `Score final du chat : ${score} / 20 bonnes réponses (Série en cours : ${streak}).`;
+      document.getElementById("btnTrue").disabled = true;
+      document.getElementById("btnFalse").disabled = true;
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.disabled = false;
+      valBtn.textContent = "↺ NOUVEAU TIRAGE DE 20 QUESTIONS";
+      valBtn.onclick = startQuiz;
+    }
+  </script>
+</body>
+</html>

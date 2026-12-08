@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISON BREAK · JEU #06 — TOURNOI DES 28 PERSONNAGES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050709;
+      --panel: rgba(11, 15, 20, 0.94);
+      --panel-alt: rgba(17, 23, 30, 0.96);
+      --line: rgba(216, 173, 94, 0.24);
+      --steel: rgba(120, 145, 168, 0.26);
+      --amber: #e2a84b;
+      --crimson: #e13646;
+      --emerald: #22c55e;
+      --sky: #569cd6;
+      --text: #f1f5f9;
+      --muted: #8b9bb0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(35, 25, 14, 0.52) 0%, rgba(8, 11, 15, 0.96) 55%, #040507 100%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 998;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.55s steps(4) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, -1%); }
+      50% { transform: translate(1%, 2%); }
+      75% { transform: translate(-1%, 1%); }
+      100% { transform: translate(2%, -2%); }
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 997;
+      background: radial-gradient(circle at center, transparent 60%, rgba(2, 3, 5, 0.9) 100%);
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 996;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .game-badge {
+      width: 50px;
+      height: 50px;
+      border: 1.5px solid var(--amber);
+      background: rgba(226, 168, 75, 0.1);
+      display: grid;
+      place-items: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--amber);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--crimson);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 3px;
+      margin: 2px 0 0;
+      line-height: 1;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      background: var(--panel-alt);
+      border: 1px solid var(--steel);
+      color: var(--text);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: 0.2s;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .hud-btn.hub {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .dev-sig {
+      background: linear-gradient(90deg, rgba(226, 168, 75, 0.16), rgba(17, 23, 30, 0.95));
+      border: 1px solid rgba(226, 168, 75, 0.55);
+      color: var(--amber);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .home-panel {
+      max-width: 1040px;
+      margin: 24px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .home-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5.5vw, 54px);
+      letter-spacing: 3px;
+      margin: 8px 0 12px;
+      line-height: 0.98;
+    }
+
+    .home-intro {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      border-left: 3px solid var(--amber);
+      padding-left: 18px;
+      margin-bottom: 26px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .info-card {
+      background: rgba(15, 21, 28, 0.9);
+      border: 1px solid var(--steel);
+      padding: 18px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .info-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .info-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .info-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-size: 17px;
+      color: var(--amber);
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      background: var(--panel-alt);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--steel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+    }
+
+    .duel-area {
+      padding: 22px;
+    }
+
+    .live-banner {
+      background: rgba(226, 168, 75, 0.12);
+      border: 1px solid rgba(226, 168, 75, 0.65);
+      color: var(--amber);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+      padding: 8px 12px;
+      margin-bottom: 18px;
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .fighter-card {
+      background: #0e141c;
+      border: 1.5px solid #2a394a;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      transition: 0.2s;
+    }
+
+    .fighter-card:hover {
+      border-color: rgba(226, 168, 75, 0.6);
+      background: #131c27;
+    }
+
+    .fighter-card.winner-picked {
+      border: 2px solid var(--emerald);
+      background: rgba(34, 197, 94, 0.13);
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.2);
+    }
+
+    .portrait-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #070a0e;
+      border: 1px solid rgba(120, 145, 168, 0.25);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(22, 30, 40, 0.95), rgba(8, 11, 16, 0.98));
+    }
+
+    .portrait-initials {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      letter-spacing: 3px;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .portrait-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .fighter-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: 0.6px;
+      color: #fff;
+      margin: 0 0 4px;
+    }
+
+    .fighter-role {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .vs-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--crimson);
+      letter-spacing: 2px;
+      padding: 0 4px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 13px 15px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: 0.2s;
+    }
+
+    .cta-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-amber { background: var(--amber); color: #140e04; }
+    .btn-emerald { background: var(--emerald); color: #05160b; }
+
+    .qual-wrap {
+      padding: 16px 18px;
+    }
+
+    .qual-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .qual-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .qual-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 8px;
+      background: rgba(226, 168, 75, 0.1);
+      border: 1px solid rgba(226, 168, 75, 0.35);
+      color: #f8fafc;
+    }
+
+    .champion-box {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .champion-crown {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: var(--emerald);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .champion-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 64px);
+      letter-spacing: 4px;
+      color: var(--amber);
+      line-height: 1;
+      margin: 6px 0 18px;
+    }
+
+    .champion-portrait {
+      max-width: 280px;
+      margin: 0 auto 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .game-grid, .stats-row, .arena, .info-grid { grid-template-columns: 1fr; }
+      .vs-badge { padding: 4px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="game-badge">#06</div>
+        <div>
+          <div class="kicker">JEU N° 06 · TOURNOI À ÉLIMINATION DIRECTE · 28 PERSONNAGES</div>
+          <h1>PRISON BREAK · TOURNOI DES PERSONNAGES</h1>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <a href="index.html" class="hud-btn hub">⌂ HUB DES JEUX</a>
+        <button type="button" class="hud-btn" id="audioBtn" onclick="toggleAudio()">AUDIO : ACTIF</button>
+        <button type="button" class="hud-btn" onclick="startTournament()">↺ NOUVEAU TIRAGE</button>
+        <div class="dev-sig">DÉVELOPPÉ PAR LEXY.DEV</div>
+      </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section class="home-panel" id="homePanel">
+      <div class="kicker">28 PERSONNAGES DE LA SÉRIE · DUELS ALÉATOIRES À CHAQUE LANCEMENT</div>
+      <h2 class="home-title">LE GRAND TOURNOI PRISON BREAK</h2>
+      <p class="home-intro">
+        Qui remportera le titre ultime du chat TikTok sur l'intégrale de <strong>Prison Break</strong> ? À chaque lancement, les <strong>28 personnages</strong> sont tirés et appariés aléatoirement pour ne jamais rejouer deux fois le même tournoi, jusqu'à sacrer <strong>un seul gagnant</strong>.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-tag">TIRAGE · 100% ALÉATOIRE</div>
+          <div class="info-heading">Nouveaux duels à chaque partie</div>
+          <p class="info-desc">28 personnages mélangés à chaque lancement (14 duels → 7 duels → accès demi-finales → demies → finale).</p>
+        </div>
+        <div class="info-card">
+          <div class="info-tag">RYTHME · LIVE LIBRE</div>
+          <div class="info-heading">Validation directe sans chrono</div>
+          <p class="info-desc">Clique directement sur le personnage qualifié dès que le vote du chat est tranché.</p>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn btn-amber" style="font-size:18px; padding:18px;" onclick="startTournament()">
+        ▶ TIRER LE TOURNOI ALÉATOIRE &amp; LANCER LE JEU #06
+      </button>
+    </section>
+
+    <!-- ÉCRAN DE TOURNOI -->
+    <section id="tournamentPanel" class="hidden">
+      <div class="stats-row">
+        <div class="stat-box"><span>TOUR</span><strong id="roundNameStat">TOUR 1 (28 → 14)</strong></div>
+        <div class="stat-box"><span>DUEL</span><strong id="duelCountStat" style="color:var(--sky);">01 / 14</strong></div>
+        <div class="stat-box"><span>QUALIFIÉS</span><strong id="qualifiedCountStat" style="color:var(--emerald);">0</strong></div>
+      </div>
+
+      <div class="game-grid">
+        <div class="panel">
+          <div class="panel-top">
+            <span id="panelRoundTitle">DUEL EN COURS</span>
+            <span id="poolRemainingLabel">28 EN LICE</span>
+          </div>
+
+          <div class="duel-area" id="duelView">
+            <div class="live-banner">⚡ VOTEZ POUR VOTRE PERSONNAGE PRÉFÉRÉ DANS LE CHAT TIKTOK ⚡</div>
+
+            <div class="arena">
+              <!-- CONTENDANT A -->
+              <div class="fighter-card" id="cardA">
+                <div>
+                  <div class="portrait-wrap" id="portraitWrapA"></div>
+                </div>
+                <div>
+                  <h3 class="fighter-name" id="nameA">—</h3>
+                  <p class="fighter-role" id="roleA">—</p>
+                </div>
+                <button type="button" class="cta-btn btn-amber" id="voteBtnA" onclick="pickWinner(0)">
+                  ★ QUALIFIER A
+                </button>
+              </div>
+
+              <div class="vs-badge">VS</div>
+
+              <!-- CONTENDANT B -->
+              <div class="fighter-card" id="cardB">
+                <div>
+                  <div class="portrait-wrap" id="portraitWrapB"></div>
+                </div>
+                <div>
+                  <h3 class="fighter-name" id="nameB">—</h3>
+                  <p class="fighter-role" id="roleB">—</p>
+                </div>
+                <button type="button" class="cta-btn btn-amber" id="voteBtnB" onclick="pickWinner(1)">
+                  ★ QUALIFIER B
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ÉCRAN GAGNANT -->
+          <div class="champion-box hidden" id="championView">
+            <div class="champion-crown">★ VAINQUEUR DU TOURNOI PRISON BREAK ★</div>
+            <div class="champion-name" id="championName">—</div>
+            <p class="fighter-role" id="championRole" style="margin-bottom:18px;">—</p>
+            <div class="portrait-wrap champion-portrait" id="championPortrait"></div>
+            <button type="button" class="cta-btn btn-emerald" style="max-width:340px; margin:0 auto;" onclick="startTournament()">
+              ↺ LANCER UN NOUVEAU TOURNOI ALÉATOIRE
+            </button>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-top">
+            <span>QUALIFIÉS DU TOUR</span>
+            <span id="nextRoundBadge">EN ATTENTE</span>
+          </div>
+          <div class="qual-wrap">
+            <div class="qual-count" id="qualSummaryText">Aucun qualifié enregistré sur ce tour.</div>
+            <div class="qual-list" id="qualifiedChips"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CHARACTERS = [
+      { id: 1,  name: "Michael Scofield",               role: "Ingénieur & cerveau de l'évasion",          img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCfHfvyrd8gWXV2EtfV2V30p-_XOytL8biBNmDA_t_2BcFIbFJpnsRIkft&s=10" },
+      { id: 2,  name: "Lincoln Burrows",                role: "Frère de Michael, condamné à tort",         img: "https://static.wikia.nocookie.net/prisonbreak/images/b/b8/Lincoln_Burrows.PNG/revision/latest?cb=20100119085522&path-prefix=fr" },
+      { id: 3,  name: "Sara Tancredi",                  role: "Médecin de Fox River & alliée clé",         img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmhsgeAtAhTgWUA0hBM83lQ4Fqy2lqNe6DMBC9tgGI9a9bTSNHX7jDKtM&s=10" },
+      { id: 4,  name: "Theodore « T-Bag » Bagwell",     role: "Détenu imprévisible et rusé",               img: "https://m.media-amazon.com/images/M/MV5BMTM4MDE0Njg5OV5BMl5BanBnXkFtZTcwMzUzNTg3NA@@._V1_.jpg" },
+      { id: 5,  name: "Fernando Sucre",                 role: "Compagnon de cellule loyal de Michael",     img: "https://i.pinimg.com/736x/e1/90/54/e19054c063214dc4ce71dcc0a73787d6.jpg" },
+      { id: 6,  name: "Alexander Mahone",               role: "Agent spécial du FBI puis allié",           img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA8WFOjmE5Z7ouw-GkvVeeq0FLyg6itwGeQ4JexLAmZg&s=10" },
+      { id: 7,  name: "Brad Bellick",                   role: "Ex-capitaine des gardiens de Fox River",     img: "https://static.wikia.nocookie.net/prisonbreak/images/e/ea/Bellickseason1.jpg/revision/latest?cb=20140807231436" },
+      { id: 8,  name: "Paul Kellerman",                 role: "Agent du Service secret au double jeu",       img: "https://i.pinimg.com/474x/d7/a4/5e/d7a45efee1cd5398850117b4b0c28109.jpg" },
+      { id: 9,  name: "Benjamin « C-Note » Franklin",   role: "Ancien militaire évadé de Fox River",       img: "https://static.wikia.nocookie.net/prisonbreak/images/8/8c/C-Note_Icon.png/revision/latest?cb=20170518142130&path-prefix=es" },
+      { id: 10, name: "John Abruzzi",                   role: "Chef de la mafia de Chicago à Fox River",   img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN-vcq7Bq9zEin-mCsnnLkPFcnhPXxF87F0lS89AOic6jYaPZdfCTxpfPW&s=10" },
+      { id: 11, name: "Henry Pope",                     role: "Directeur de la prison de Fox River",       img: "https://static.wikia.nocookie.net/prisonbreak/images/4/4d/Henry_Pope.PNG/revision/latest?cb=20100125173857&path-prefix=fr" },
+      { id: 12, name: "Veronica Donovan",               role: "Avocate engagée pour innocenter Lincoln",   img: "https://static.wikia.nocookie.net/prisonbreak/images/e/e9/Veronicaseason1.jpg/revision/latest?cb=20110711132936" },
+      { id: 13, name: "Lincoln « L.J. » Burrows Jr.",   role: "Fils de Lincoln Burrows",                   img: "https://i.pinimg.com/474x/db/42/e1/db42e180ad15e8c3ca313edeccb19a01.jpg" },
+      { id: 14, name: "Charles « Haywire » Patoshik",   role: "Détenu artiste et imprévisible",           img: "https://m.media-amazon.com/images/M/MV5BMTU3ODE2MmQtMWE5Yi00MzM4LTkxMjQtYzAyNTMwMzZmYjk2XkEyXkFqcGc@._V1_.jpg" },
+      { id: 15, name: "David « Tweener » Apolskis",     role: "Jeune évadé de Fox River",                  img: "https://i.pinimg.com/736x/eb/da/f4/ebdaf45f31a2788a834e9a0233e86a97.jpg" },
+      { id: 16, name: "Nick Savrinn",                   role: "Avocat impliqué dans l'affaire Burrows",    img: "https://pbs.twimg.com/media/E3YL7y0WUAogaiL?format=jpg&name=large" },
+      { id: 17, name: "Aldo Burrows",                   role: "Père de Michael et Lincoln",                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQclok3T5zbB-6hOBNeE8WY8KTh2Py2COiVFd1W7jpb8JDycMu_BqHx9c4&s=10" },
+      { id: 18, name: "Gretchen Morgan",                role: "Agente redoutable liée au Cartel",          img: "https://static.wikia.nocookie.net/prisonbreak/images/a/aa/Gretchen_Morgan_Season_4.JPG/revision/latest?cb=20080907021603" },
+      { id: 19, name: "Norman « Lechero » St. John",    role: "Caïd de la prison de Sona",                 img: "https://static.wikia.nocookie.net/prisonbreak/images/e/e5/LecheroScreencap.jpg/revision/latest?cb=20110603215233" },
+      { id: 20, name: "James Whistler",                 role: "Détenu clé de la prison de Sona",           img: "https://static.wikia.nocookie.net/prisonbreak/images/e/ea/Whistlerpromoseason3.jpg/revision/latest?cb=20120824092311" },
+      { id: 21, name: "Sofia Lugo",                     role: "Alliée de Lincoln au Panama (Saison 3)",    img: "https://static.wikia.nocookie.net/prisonbreak/images/a/aa/Sofia.jpg/revision/latest?cb=20070926140046" },
+      { id: 22, name: "Général Jonathan Krantz",        role: "Dirigeant de l'Organisation",               img: "https://static.wikia.nocookie.net/prisonbreak/images/5/55/5b45d72f-d93b-4087-902a-e391e85c7e41.jpg/revision/latest?cb=20121105210207" },
+      { id: 23, name: "William Kim",                    role: "Agent de l'Organisation",                   img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj8HIPMNIUAE9doiNnjZPOmiuNC5iM3pmgRAIkVKgMfPj0hhmEX9GII_IiubIBAH5nF9Cmx4viACnQP_6rNX7IgQLcHZSqTw8H4An6Mw&s=10" },
+      { id: 24, name: "Caroline Reynolds",              role: "Présidente impliquée dans le complot",      img: "https://static.wikia.nocookie.net/prisonbreak/images/3/3d/351367caroline_reynolds.jpg/revision/latest?cb=20090307220134&path-prefix=pt" },
+      { id: 25, name: "Donald « Don » Self",            role: "Agent fédéral de l'opération Scylla",       img: "https://static.wikia.nocookie.net/prisonbreak/images/e/e6/Donald_Self_Season_4.JPG/revision/latest?cb=20080907021916" },
+      { id: 26, name: "Christina Scofield",               role: "Mère biologique de Michael",                img: "https://static.wikia.nocookie.net/prisonbreak/images/6/60/416_sunshinestate_0012.jpg/revision/latest?cb=20100611211847" },
+      { id: 27, name: "David « Whip » Martin",          role: "Allié de Michael à Ogygia (Saison 5)",      img: "https://static.wikia.nocookie.net/prisonbreak/images/3/3c/Whip_2.jpg/revision/latest/thumbnail/width/360/height/360?cb=20260913221514" },
+      { id: 28, name: "Jacob Anton Ness (« Poseidon »)",role: "Adversaire central de la Saison 5",         img: "https://m.media-amazon.com/images/M/MV5BMjk1OTQzMTgtMzRhZi00ODRiLTgyZmItYTJiNzFmZWUwZDE2XkEyXkFqcGc@._V1_.jpg" }
+    ];
+
+    let matches = [];
+    let currentMatchIdx = 0;
+    let nextRoundPool = [];
+    let roundNumber = 1;
+    let isAdvancing = false;
+
+    let audioOn = true;
+    let audioCtx = null;
+
+    function tone(freq = 540, dur = 0.08, type = "sine") {
+      if (!audioOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.getElementById("audioBtn").textContent = audioOn ? "AUDIO : ACTIF" : "AUDIO : MUET";
+      if (audioOn) tone(660, 0.1);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getInitials(name) {
+      const clean = name.replace(/«[^»]*»/g, "").trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderPortrait(containerId, char) {
+      const wrap = document.getElementById(containerId);
+      wrap.innerHTML = "";
+
+      const fallback = document.createElement("div");
+      fallback.className = "portrait-fallback";
+      fallback.innerHTML = `
+        <div class="portrait-initials">${getInitials(char.name)}</div>
+        <div class="portrait-hint">${char.img ? "CHARGEMENT IMAGE..." : "AJOUTER URL DANS 'img'"}</div>
+      `;
+      wrap.appendChild(fallback);
+
+      if (char.img && char.img.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = char.img.trim();
+        img.alt = char.name;
+        img.onload = () => {
+          fallback.style.display = "none";
+        };
+        img.onerror = () => {
+          fallback.querySelector(".portrait-hint").textContent = "URL IMAGE INVALIDE";
+          img.remove();
+        };
+        wrap.appendChild(img);
+      }
+    }
+
+    function getRoundLabel(count) {
+      if (count === 28) return "TOUR 1 (28 → 14)";
+      if (count === 14) return "TOUR 2 (14 → 7)";
+      if (count === 7)  return "ACCÈS DEMIES (7 → 4)";
+      if (count === 4)  return "DEMI-FINALES";
+      if (count === 2)  return "GRANDE FINALE";
+      return `TOUR ${roundNumber}`;
+    }
+
+    function prepareRound(entrants) {
+      const shuffled = shuffleArray(entrants);
+      const roundMatches = [];
+      const byeQualified = [];
+
+      if (shuffled.length % 2 === 1) {
+        byeQualified.push(shuffled.pop());
+      }
+
+      for (let i = 0; i < shuffled.length; i += 2) {
+        roundMatches.push([shuffled[i], shuffled[i + 1]]);
+      }
+
+      return { roundMatches, byeQualified };
+    }
+
+    function startTournament() {
+      roundNumber = 1;
+      isAdvancing = false;
+
+      const { roundMatches, byeQualified } = prepareRound(CHARACTERS);
+      matches = roundMatches;
+      nextRoundPool = [...byeQualified];
+      currentMatchIdx = 0;
+
+      document.getElementById("homePanel").classList.add("hidden");
+      document.getElementById("tournamentPanel").classList.remove("hidden");
+      document.getElementById("duelView").classList.remove("hidden");
+      document.getElementById("championView").classList.add("hidden");
+
+      tone(760, 0.14, "triangle");
+      loadMatch();
+    }
+
+    function loadMatch() {
+      const [a, b] = matches[currentMatchIdx];
+      const totalInRound = matches.length * 2 + nextRoundPool.length;
+      isAdvancing = false;
+
+      document.getElementById("roundNameStat").textContent = getRoundLabel(totalInRound);
+      document.getElementById("duelCountStat").textContent = `${String(currentMatchIdx + 1).padStart(2, "0")} / ${String(matches.length).padStart(2, "0")}`;
+      document.getElementById("qualifiedCountStat").textContent = String(nextRoundPool.length);
+      document.getElementById("panelRoundTitle").textContent = `${getRoundLabel(totalInRound)} · DUEL ${currentMatchIdx + 1}/${matches.length}`;
+      document.getElementById("poolRemainingLabel").textContent = `${matches.length - currentMatchIdx} DUEL(S) RESTANT(S)`;
+
+      document.getElementById("nameA").textContent = a.name;
+      document.getElementById("roleA").textContent = a.role;
+      renderPortrait("portraitWrapA", a);
+
+      document.getElementById("nameB").textContent = b.name;
+      document.getElementById("roleB").textContent = b.role;
+      renderPortrait("portraitWrapB", b);
+
+      document.getElementById("cardA").classList.remove("winner-picked");
+      document.getElementById("cardB").classList.remove("winner-picked");
+      document.getElementById("voteBtnA").disabled = false;
+      document.getElementById("voteBtnB").disabled = false;
+
+      renderQualifiedChips();
+    }
+
+    function renderQualifiedChips() {
+      const wrap = document.getElementById("qualifiedChips");
+      const summary = document.getElementById("qualSummaryText");
+      wrap.innerHTML = "";
+
+      if (nextRoundPool.length === 0) {
+        summary.textContent = "Aucun qualifié enregistré sur ce tour.";
+        return;
+      }
+
+      summary.textContent = `${nextRoundPool.length} personnage(s) qualifié(s) pour le tour suivant :`;
+      nextRoundPool.forEach(char => {
+        const chip = document.createElement("span");
+        chip.className = "qual-chip";
+        chip.textContent = char.name;
+        wrap.appendChild(chip);
+      });
+    }
+
+    function pickWinner(sideIndex) {
+      if (isAdvancing) return;
+      isAdvancing = true;
+
+      document.getElementById("voteBtnA").disabled = true;
+      document.getElementById("voteBtnB").disabled = true;
+
+      const winner = matches[currentMatchIdx][sideIndex];
+      nextRoundPool.push(winner);
+
+      document.getElementById(sideIndex === 0 ? "cardA" : "cardB").classList.add("winner-picked");
+      document.getElementById("qualifiedCountStat").textContent = String(nextRoundPool.length);
+      renderQualifiedChips();
+      tone(680, 0.16, "triangle");
+
+      setTimeout(() => {
+        if (currentMatchIdx + 1 < matches.length) {
+          currentMatchIdx++;
+          loadMatch();
+        } else {
+          advanceRound();
+        }
+      }, 350);
+    }
+
+    function advanceRound() {
+      if (nextRoundPool.length <= 1) {
+        showChampion(nextRoundPool[0] || CHARACTERS[0]);
+        return;
+      }
+
+      roundNumber++;
+      const { roundMatches, byeQualified } = prepareRound(nextRoundPool);
+      matches = roundMatches;
+      nextRoundPool = [...byeQualified];
+      currentMatchIdx = 0;
+
+      if (matches.length === 0 && nextRoundPool.length === 1) {
+        showChampion(nextRoundPool[0]);
+        return;
+      }
+
+      loadMatch();
+    }
+
+    function showChampion(champ) {
+      isAdvancing = false;
+
+      document.getElementById("roundNameStat").textContent = "TERMINÉ";
+      document.getElementById("duelCountStat").textContent = "FINALE";
+      document.getElementById("qualifiedCountStat").textContent = "1 GAGNANT";
+      document.getElementById("panelRoundTitle").textContent = "CHAMPION DU TOURNOI";
+      document.getElementById("poolRemainingLabel").textContent = "TOURNOI CLÔTURÉ";
+
+      document.getElementById("duelView").classList.add("hidden");
+      document.getElementById("championView").classList.remove("hidden");
+      document.getElementById("championName").textContent = champ.name;
+      document.getElementById("championRole").textContent = champ.role;
+      renderPortrait("championPortrait", champ);
+
+      tone(880, 0.28, "triangle");
+    }
+  </script>
+</body>
+</html>

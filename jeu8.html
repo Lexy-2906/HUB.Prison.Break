@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISON BREAK · JEU #08 — QUIZZ DES 5 SAISONS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050709;
+      --panel: rgba(11, 15, 20, 0.94);
+      --panel-alt: rgba(17, 23, 30, 0.96);
+      --line: rgba(216, 173, 94, 0.24);
+      --steel: rgba(120, 145, 168, 0.26);
+      --amber: #e2a84b;
+      --crimson: #e13646;
+      --emerald: #22c55e;
+      --sky: #569cd6;
+      --text: #f1f5f9;
+      --muted: #8b9bb0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(35, 25, 14, 0.52) 0%, rgba(8, 11, 15, 0.96) 55%, #040507 100%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 998;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.55s steps(4) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, -1%); }
+      50% { transform: translate(1%, 2%); }
+      75% { transform: translate(-1%, 1%); }
+      100% { transform: translate(2%, -2%); }
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 997;
+      background: radial-gradient(circle at center, transparent 60%, rgba(2, 3, 5, 0.9) 100%);
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 996;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .game-badge {
+      width: 50px;
+      height: 50px;
+      border: 1.5px solid var(--amber);
+      background: rgba(226, 168, 75, 0.1);
+      display: grid;
+      place-items: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--amber);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--crimson);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 3px;
+      margin: 2px 0 0;
+      line-height: 1;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      background: var(--panel-alt);
+      border: 1px solid var(--steel);
+      color: var(--text);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: 0.2s;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .hud-btn.hub {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .dev-sig {
+      background: linear-gradient(90deg, rgba(226, 168, 75, 0.16), rgba(17, 23, 30, 0.95));
+      border: 1px solid rgba(226, 168, 75, 0.55);
+      color: var(--amber);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .home-panel {
+      max-width: 1040px;
+      margin: 24px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .home-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5.5vw, 54px);
+      letter-spacing: 3px;
+      margin: 8px 0 12px;
+      line-height: 0.98;
+    }
+
+    .home-intro {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      border-left: 3px solid var(--amber);
+      padding-left: 18px;
+      margin-bottom: 26px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .info-card {
+      background: rgba(15, 21, 28, 0.9);
+      border: 1px solid var(--steel);
+      padding: 18px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .info-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .info-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .info-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .rounds-strip {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .round-seg {
+      height: 10px;
+      background: #141c24;
+      border: 1px solid #293645;
+      transform: skewX(-18deg);
+      transition: 0.25s;
+    }
+
+    .round-seg.good { background: var(--emerald); border-color: var(--emerald); }
+    .round-seg.bad { background: var(--crimson); border-color: var(--crimson); }
+    .round-seg.now { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-size: 18px;
+      color: var(--amber);
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.85fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--steel);
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      background: var(--panel-alt);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--steel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+    }
+
+    .question-area {
+      padding: 24px 22px 26px;
+    }
+
+    .live-banner {
+      background: rgba(226, 168, 75, 0.12);
+      border: 1px solid rgba(226, 168, 75, 0.65);
+      color: var(--amber);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    .season-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: #93c5fd;
+      background: rgba(86, 156, 214, 0.14);
+      border: 1px solid rgba(86, 156, 214, 0.4);
+      padding: 5px 11px;
+      margin-bottom: 12px;
+    }
+
+    .question-box {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(23px, 3vw, 32px);
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 4px solid var(--amber);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      background: #0e141c;
+      border: 1.5px solid #2a394a;
+      color: #fff;
+      padding: 15px 16px;
+      cursor: pointer;
+      text-align: left;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #151f2b;
+      border-color: rgba(226, 168, 75, 0.55);
+    }
+
+    .choice-btn.selected {
+      border: 2px solid var(--amber);
+      background: rgba(226, 168, 75, 0.14);
+    }
+
+    .choice-btn.reveal-correct {
+      border: 2px solid var(--emerald) !important;
+      background: rgba(34, 197, 94, 0.2) !important;
+    }
+
+    .choice-btn.reveal-wrong {
+      border: 2px solid var(--crimson) !important;
+      background: rgba(225, 54, 70, 0.2) !important;
+    }
+
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .choice-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #f8fafc;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .action-hint {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: 0.2s;
+    }
+
+    .cta-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-amber { background: var(--amber); color: #140e04; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #05160b; }
+
+    .status-wrap { padding: 16px 18px; }
+    .status-box {
+      background: #080c11;
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      min-height: 105px;
+    }
+
+    .status-box.ok { border-left-color: var(--emerald); background: rgba(34, 197, 94, 0.09); }
+    .status-box.ko { border-left-color: var(--crimson); background: rgba(225, 54, 70, 0.12); }
+
+    /* OVERLAY PLEIN ÉCRAN DU SCORE UNIQUEMENT EN FIN DE PARTIE */
+    .fullscreen-score-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(5, 7, 10, 0.8);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .fullscreen-score-card {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(11, 15, 21, 0.95);
+      border: 2px solid var(--amber);
+      clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.95), 0 0 35px rgba(226, 168, 75, 0.2);
+    }
+
+    .overlay-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .overlay-big-score {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(104px, 20vw, 184px);
+      line-height: 0.9;
+      letter-spacing: 6px;
+      color: var(--emerald);
+      text-shadow: 0 0 42px rgba(34, 197, 94, 0.35);
+      margin: 8px 0 14px;
+    }
+
+    .overlay-verdict {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(20px, 3vw, 28px);
+      letter-spacing: 1px;
+      color: #fff;
+      margin: 0 0 10px;
+    }
+
+    .overlay-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      line-height: 1.5;
+    }
+
+    .overlay-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .overlay-actions .cta-btn {
+      flex: 1 1 220px;
+      padding: 16px 20px;
+      font-size: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .game-grid, .stats-row, .choices-grid, .info-grid { grid-template-columns: 1fr; }
+      .rounds-strip { grid-template-columns: repeat(10, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="game-badge">#08</div>
+        <div>
+          <div class="kicker">JEU N° 08 · QUIZZ DES 5 SAISONS · 120 QUESTIONS</div>
+          <h1>PRISON BREAK · LE GRAND QUIZZ</h1>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <a href="index.html" class="hud-btn hub">⌂ HUB DES JEUX</a>
+        <button type="button" class="hud-btn" id="audioBtn" onclick="toggleAudio()">AUDIO : ACTIF</button>
+        <button type="button" class="hud-btn" onclick="goHome()">↺ NOUVEAU TIRAGE</button>
+        <div class="dev-sig">DÉVELOPPÉ PAR LEXY.DEV</div>
+      </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section class="home-panel" id="homePanel">
+      <div class="kicker">BASE DE 120 QUESTIONS · 20 MANCHES ALÉATOIRES · 4 CHOIX</div>
+      <h2 class="home-title">QUIZZ PRISON BREAK · INTÉGRALE</h2>
+      <p class="home-intro">
+        À chaque manche, le système pioche <strong>20 questions aléatoires</strong> parmi une base de <strong>120 questions</strong> couvrant les <strong>5 saisons</strong>. Chaque question propose <strong>Réponse 1</strong>, <strong>Réponse 2</strong>, <strong>Réponse 3</strong> et <strong>Réponse 4</strong>, avec la position de la bonne réponse mélangée à chaque tirage.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-tag">BANQUE · 120 QUESTIONS</div>
+          <div class="info-heading">20 questions aléatoires par manche</div>
+          <p class="info-desc">Aucune partie ne se répète à l'identique : 20 questions sont tirées au hasard à chaque lancement.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-tag">4 CHOIX · RÉPONSE 1 À 4</div>
+          <div class="info-heading">Position de la bonne réponse variée</div>
+          <p class="info-desc">Les 4 choix sont mélangés à chaque question pour éviter que la bonne réponse soit toujours au même endroit.</p>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn btn-amber" style="font-size:18px; padding:18px;" onclick="startQuiz()">
+        ▶ TIRER 20 QUESTIONS &amp; LANCER LE JEU #08
+      </button>
+    </section>
+
+    <!-- ÉCRAN DE JEU -->
+    <section id="quizPanel" class="hidden">
+      <div class="rounds-strip" id="roundsStrip"></div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span>MANCHE</span><strong id="roundStat">01 / 20</strong></div>
+        <div class="stat-box"><span>BONNES RÉPONSES</span><strong id="scoreStat" style="color:var(--emerald);">0</strong></div>
+        <div class="stat-box"><span>SÉRIE EN COURS</span><strong id="streakStat" style="color:var(--sky);">0</strong></div>
+      </div>
+
+      <div class="game-grid">
+        <div class="panel">
+          <div class="panel-top">
+            <span id="topRoundLabel">MANCHE 01 / 20 · QUIZZ</span>
+            <span>BASE : 120 QUESTIONS</span>
+          </div>
+
+          <div class="question-area">
+            <div class="live-banner">⚡ VOTEZ RÉPONSE 1, RÉPONSE 2, RÉPONSE 3 OU RÉPONSE 4 DANS LE CHAT ⚡</div>
+            <div class="season-tag" id="seasonTag">SAISON 01</div>
+            <div class="question-box" id="questionText">Chargement de la question...</div>
+            <div class="choices-grid" id="choicesGrid"></div>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          <div class="panel">
+            <div class="panel-top">
+              <span>DÉCISION DU CHAT</span>
+              <span id="selectionStatus">RÉPONSE 1</span>
+            </div>
+            <div class="action-body">
+              <p class="action-hint">
+                Sélectionnez <strong>Réponse 1</strong> à <strong>Réponse 4</strong> selon le vote du chat, puis validez.
+              </p>
+              <button type="button" class="cta-btn btn-crimson" id="validateBtn" onclick="validateAnswer()">
+                VALIDER RÉPONSE 1 →
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-top">
+              <span>VERDICT</span>
+              <span id="verdictBadge">EN ATTENTE</span>
+            </div>
+            <div class="status-wrap">
+              <div class="status-box" id="statusBox">
+                Choisissez Réponse 1, Réponse 2, Réponse 3 ou Réponse 4, puis cliquez sur Valider.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- OVERLAY PLEIN ÉCRAN DU SCORE UNIQUEMENT EN FIN DE PARTIE -->
+  <div class="fullscreen-score-overlay hidden" id="scoreOverlay">
+    <div class="fullscreen-score-card">
+      <div class="overlay-kicker">SCORE FINAL DE LA PARTIE · 20 MANCHES TERMINÉES</div>
+      <div class="overlay-big-score" id="overlayBigScore">0 / 20</div>
+      <div class="overlay-verdict" id="overlayVerdict">RÉSULTAT FINAL DU CHAT : 0 BONNES RÉPONSES SUR 20</div>
+      <div class="overlay-sub" id="overlaySub">SÉRIE FINALE : 0 · BASE DE 120 QUESTIONS</div>
+      <div class="overlay-actions">
+        <button type="button" class="cta-btn btn-emerald" onclick="startQuiz()">
+          ↺ NOUVEAU TIRAGE DE 20 QUESTIONS
+        </button>
+        <button type="button" class="cta-btn btn-amber" onclick="hideScoreOverlay()">
+          VOIR L'ÉCRAN DERRIÈRE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUIZ_BANK = [
+      // SAISON 1 (1..24)
+      { s: 1, q: "Quel est le métier de Michael Scofield avant son incarcération à Fox River ?", opts: ["Chirurgien cardiaque", "Ingénieur en structures", "Procureur fédéral", "Architecte d'intérieur"], ans: 1 },
+      { s: 1, q: "De quel crime Lincoln Burrows est-il accusé au début de la saison 1 ?", opts: ["Le vol d'un coffre fédéral", "L'enlèvement de la fille du président", "Le meurtre de Terence Steadman", "L'incendie de Fox River"], ans: 2 },
+      { s: 1, q: "Quel lien unit Terence Steadman à la vice-présidente Caroline Reynolds ?", opts: ["Il est son mari", "Il est son fils", "Il est son frère", "Il est son garde du corps"], ans: 2 },
+      { s: 1, q: "Où est située la prison d'État de Fox River dans la série ?", opts: ["Au Texas", "Dans l'Illinois", "En Ohio", "Au Nouveau-Mexique"], ans: 1 },
+      { s: 1, q: "Qui est le médecin de l'infirmerie de Fox River qui aide progressivement Michael ?", opts: ["Veronica Donovan", "Gretchen Morgan", "Sofia Lugo", "Sara Tancredi"], ans: 3 },
+      { s: 1, q: "Qui partage la cellule de Michael Scofield dès le début de la saison 1 ?", opts: ["John Abruzzi", "Fernando Sucre", "Charles Westmoreland", "David Apolskis"], ans: 1 },
+      { s: 1, q: "Quel est le nom du directeur de Fox River durant la saison 1 ?", opts: ["Brad Bellick", "Henry Pope", "Don Self", "Paul Kellerman"], ans: 1 },
+      { s: 1, q: "Quel poste occupe Brad Bellick au début de la saison 1 ?", opts: ["Directeur adjoint de l'administration", "Médecin légiste", "Capitaine des gardiens de Fox River", "Avocat commis d'office"], ans: 2 },
+      { s: 1, q: "De quel ancien détenu Charles Westmoreland est-il le célèbre pirate de l'air ?", opts: ["D.B. Cooper", "Al Capone", "John Dillinger", "Frank Abagnale"], ans: 0 },
+      { s: 1, q: "Combien d'évadés composent le groupe final qui s'échappe de Fox River ensemble ?", opts: ["6 hommes", "7 hommes", "8 hommes", "9 hommes"], ans: 2 },
+      { s: 1, q: "Quelle fausse maladie Michael simule-t-il pour obtenir des doses d'insuline à l'infirmerie ?", opts: ["L'épilepsie", "Le diabète", "L'asthme sévère", "L'hémophilie"], ans: 1 },
+      { s: 1, q: "Quel chef de la mafia de Chicago est incarcéré à Fox River dans la saison 1 ?", opts: ["John Abruzzi", "Sammy Ponce", "Lechero", "Général Krantz"], ans: 0 },
+      { s: 1, q: "Quel est le surnom de Benjamin Miles Franklin parmi les détenus ?", opts: ["Tweener", "Haywire", "C-Note", "Whip"], ans: 2 },
+      { s: 1, q: "Quel est le surnom de David Apolskis à Fox River ?", opts: ["Tweener", "T-Bag", "Bellick", "Whistler"], ans: 0 },
+      { s: 1, q: "Quel est le surnom de Charles Patoshik à Fox River ?", opts: ["C-Note", "Haywire", "Sucre", "Pope"], ans: 1 },
+      { s: 1, q: "Qui est l'avocate qui mène l'enquête extérieure pour prouver l'innocence de Lincoln dans la saison 1 ?", opts: ["Veronica Donovan", "Sara Tancredi", "Gretchen Morgan", "Sheba"], ans: 0 },
+      { s: 1, q: "Quel est le prénom du fils de Lincoln Burrows ?", opts: ["Mike", "L.J.", "Whip", "Sammy"], ans: 1 },
+      { s: 1, q: "À qui Theodore Bagwell se menotte-t-il lors de l'évasion de Fox River ?", opts: ["Lincoln Burrows", "Fernando Sucre", "Michael Scofield", "John Abruzzi"], ans: 2 },
+      { s: 1, q: "Quel est le prénom de l'avocat qui aide Veronica Donovan dans la saison 1 ?", opts: ["Nick Savrinn", "Don Self", "Roland Glenn", "Bill Kim"], ans: 0 },
+      { s: 1, q: "Comment Michael parvient-il à faire passer des outils et plans à l'intérieur de Fox River ?", opts: ["Dans des colis de la blanchisserie", "Dissimulés dans ses tatouages et sur son corps", "Par un tunnel venant de la ville voisine", "Grâce à un complice au sein du FBI"], ans: 1 },
+      { s: 1, q: "Quelle zone stratégique Michael et les détenus utilisent-ils pour rejoindre les sous-sols de Fox River ?", opts: ["La cuisine centrale", "La chapelle", "La salle / espace sous la cellule et les sous-sols", "La bibliothèque"], ans: 2 },
+      { s: 1, q: "Quel garde de Fox River est un allié discret de Michael dans la saison 1 ?", opts: ["Brad Bellick", "Bob Hudson", "Paul Kellerman", "Bill Kim"], ans: 1 },
+      { s: 1, q: "Quel est le prénom de la fiancée de Fernando Sucre dans la saison 1 ?", opts: ["Sofia", "Maricruz", "Veronica", "Gretchen"], ans: 1 },
+      { s: 1, q: "Quel est le nom de l'entreprise liée à la rénovation de Fox River où Michael a travaillé ?", opts: ["Gate", "Société de construction liée à la Compagnie", "Ogygia Corp", "Sona Industries"], ans: 1 },
+
+      // SAISON 2 (25..48)
+      { s: 2, q: "Quel agent spécial du FBI est chargé de traquer les évadés de Fox River dans la saison 2 ?", opts: ["Don Self", "Alexander Mahone", "William Kim", "Paul Kellerman"], ans: 1 },
+      { s: 2, q: "Quel est le montant du butin caché par D.B. Cooper que recherchent plusieurs évadés ?", opts: ["2 millions de dollars", "5 millions de dollars", "10 millions de dollars", "1 million de dollars"], ans: 1 },
+      { s: 2, q: "Où se trouve le butin de D.B. Cooper dans la saison 2 ?", opts: ["Au fond d'un lac au Canada", "Sous un garage dans l'Utah", "Dans un bunker au Texas", "Sur une île en Floride"], ans: 1 },
+      { s: 2, q: "Quelle expression codée mène à un point de rendez-vous au Nouveau-Mexique ?", opts: ["« Kaniel Outis »", "« Bolshoi Booze »", "« Scylla Gate »", "« Ogygia Red »"], ans: 1 },
+      { s: 2, q: "Quel agent du Service secret finit par aider Lincoln et Sara à faire éclater la vérité ?", opts: ["William Kim", "Paul Kellerman", "Don Self", "Roland Glenn"], ans: 1 },
+      { s: 2, q: "Qui s'empare du sac contenant les 5 millions de dollars dans l'Utah ?", opts: ["Fernando Sucre", "C-Note", "T-Bag", "Haywire"], ans: 2 },
+      { s: 2, q: "Où est retrouvé Terence Steadman vivant dans la saison 2 ?", opts: ["À Chicago", "Dans le Montana", "À Los Angeles", "À Miami"], ans: 1 },
+      { s: 2, q: "Quel est le nom du bateau / yacht lié à la fin de la saison 2 ?", opts: ["Le Sona", "Le Christina Rose", "L'Ogygia", "Le Fox River"], ans: 1 },
+      { s: 2, q: "Dans quel pays se déroule la traque finale de la saison 2 ?", opts: ["Au Brésil", "Au Panama", "À Cuba", "En Colombie"], ans: 1 },
+      { s: 2, q: "Quel sort connaît John Abruzzi au début de la saison 2 ?", opts: ["Il s'évade en avion vers l'Italie", "Il est abattu lors d'une intervention policière", "Il devient directeur de prison", "Il rejoint l'équipe du FBI"], ans: 1 },
+      { s: 2, q: "Quel sort connaît Brad Bellick dans la saison 2 ?", opts: ["Il est promu chef du FBI", "Il perd son poste et part chasser les évadés", "Il part vivre au Yémen", "Il devient l'avocat de Lincoln"], ans: 1 },
+      { s: 2, q: "Comment Michael transmet-il souvent des informations ou indices à Sara dans la saison 2 ?", opts: ["Par des appels depuis un sous-marin", "Par des origamis et des messages codés", "Par des journaux télévisés", "Par des lettres envoyées de Sona"], ans: 1 },
+      { s: 2, q: "Qui travaille pour la Compagnie et tente d'éliminer les cibles dans la saison 2 ?", opts: ["Henry Pope", "William Kim", "Fernando Sucre", "Nick Savrinn"], ans: 1 },
+      { s: 2, q: "Que fait Caroline Reynolds face au scandale révélé dans la saison 2 ?", opts: ["Elle s'enfuit en Russie", "Elle démissionne de la présidence des États-Unis", "Elle devient juge fédéral", "Elle prend la tête de Sona"], ans: 1 },
+      { s: 2, q: "Quelle dépendance pèse sur Alexander Mahone dans la saison 2 ?", opts: ["La dépendance aux somnifères et stimulants", "Une allergie sévère à l'iode", "Un handicap moteur permanent", "L'amnésie totale"], ans: 0 },
+      { s: 2, q: "Où se rend Fernando Sucre pour retrouver Maricruz dans la saison 2 ?", opts: ["Au Canada", "Au Mexique", "En Espagne", "En Islande"], ans: 1 },
+      { s: 2, q: "Quel est le prénom du père de Michael et Lincoln qui apparaît dans la saison 2 ?", opts: ["Henry Pope", "Aldo Burrows", "Terence Steadman", "Jonathan Krantz"], ans: 1 },
+      { s: 2, q: "Comment se termine la saison 2 pour Michael Scofield ?", opts: ["Il est gracié et devient professeur d'université", "Il est incarcéré à la prison de Sona", "Il s'installe définitivement à Chicago", "Il rejoint la CIA à Washington"], ans: 1 },
+      { s: 2, q: "Quel personnage est arrêté au Panama à la fin de la saison 2 ?", opts: ["Henry Pope", "Michael Scofield", "Caroline Reynolds", "Don Self"], ans: 1 },
+      { s: 2, q: "Quel est l'objet / élément clé qui aide à innocenter Lincoln à la fin de la saison 2 ?", opts: ["Un passeport de Sona", "Les preuves et aveux / enregistrement incriminant la Compagnie", "Une carte d'accès à Scylla", "Un billet d'avion pour le Yémen"], ans: 1 },
+      { s: 2, q: "Quelle est la situation de Sara Tancredi dans la saison 2 ?", opts: ["Elle est directrice du FBI", "Elle est traquée par la Compagnie après l'évasion", "Elle est juge à Chicago", "Elle est détenue à Ogygia"], ans: 1 },
+      { s: 2, q: "Quel personnage retrouve la trace des évadés grâce aux indices et tatouages de Michael ?", opts: ["Alexander Mahone", "Henry Pope", "Nick Savrinn", "McGrady"], ans: 0 },
+      { s: 2, q: "Dans quel état se trouve le ranch / lieu où se cache Terence Steadman ?", opts: ["Le Montana", "La Floride", "Le Maine", "L'Alaska"], ans: 0 },
+      { s: 2, q: "Quel est le prénom de la femme / proche liée à l'enquête de Lincoln dans la saison 2 ?", opts: ["Veronica Donovan", "Sheba", "Sofia Lugo", "Christina Scofield"], ans: 0 },
+
+      // SAISON 3 (49..72)
+      { s: 3, q: "Dans quel pays se situe la prison de Sona ?", opts: ["Au Mexique", "Au Panama", "En Colombie", "Au Costa Rica"], ans: 1 },
+      { s: 3, q: "Quelle est la particularité de l'organisation interne de Sona dans la saison 3 ?", opts: ["Isolation totale 24h/24", "Les gardiens restent à l'extérieur et les détenus font leur propre loi à l'intérieur", "Prison militaire ouverte", "Sorties quotidiennes en ville"], ans: 1 },
+      { s: 3, q: "Qui est le caïd qui contrôle la cour de Sona au début de la saison 3 ?", opts: ["Sammy", "Lechero", "McGrady", "Bellick"], ans: 1 },
+      { s: 3, q: "Quel détenu Michael doit-il faire évader de Sona sur ordre de la Compagnie / du Cartel ?", opts: ["Fernando Sucre", "James Whistler", "Alexander Mahone", "T-Bag"], ans: 1 },
+      { s: 3, q: "Quelle agente redoutable exerce une forte pression sur Lincoln dans la saison 3 ?", opts: ["Sofia Lugo", "Gretchen Morgan", "Veronica Donovan", "Sheba"], ans: 1 },
+      { s: 3, q: "Combien d'épisodes compte la saison 3 de Prison Break ?", opts: ["9 épisodes", "13 épisodes", "22 épisodes", "24 épisodes"], ans: 1 },
+      { s: 3, q: "Quel rival de Lechero tente de prendre le pouvoir dans la cour de Sona ?", opts: ["McGrady", "Sammy", "Whistler", "C-Note"], ans: 1 },
+      { s: 3, q: "Quel ancien agent du FBI est également incarcéré à Sona dans la saison 3 ?", opts: ["Don Self", "Alexander Mahone", "Paul Kellerman", "Bill Kim"], ans: 1 },
+      { s: 3, q: "Quel est le prénom de la compagne de James Whistler au début de la saison 3 ?", opts: ["Gretchen", "Sofia", "Maricruz", "Sara"], ans: 1 },
+      { s: 3, q: "Quel jeune détenu de Sona se lie d'amitié avec Michael dans la saison 3 ?", opts: ["L.J.", "McGrady", "Whip", "Tweener"], ans: 1 },
+      { s: 3, q: "Quel ancien capitaine des gardiens se retrouve détenu à Sona dans la saison 3 ?", opts: ["Henry Pope", "Brad Bellick", "Don Self", "Nick Savrinn"], ans: 1 },
+      { s: 3, q: "Quel détenu de Fox River est également présent à Sona durant la saison 3 ?", opts: ["John Abruzzi", "T-Bag", "Haywire", "Tweener"], ans: 1 },
+      { s: 3, q: "Quel événement accompagne l'évasion de Sona en fin de saison 3 ?", opts: ["Une tempête de neige", "Un incendie / émeute dans la prison", "Une coupure d'électricité mondiale", "L'arrivée de l'ONU"], ans: 1 },
+      { s: 3, q: "Quel est le surnom complet de Lechero ?", opts: ["Norman « Lechero » St. John", "Benjamin « Lechero » Franklin", "David « Lechero » Martin", "Jonathan « Lechero » Krantz"], ans: 0 },
+      { s: 3, q: "Où Gretchen Morgan retient-elle L.J. et Sofia pour faire pression sur Lincoln ?", opts: ["À Fox River", "Dans des planques au Panama", "À Ogygia", "À Chicago"], ans: 1 },
+      { s: 3, q: "À quel moment de la journée l'évasion de Sona a-t-elle lieu ?", opts: ["En plein midi", "De nuit", "À l'aube pendant le petit-déjeuner", "Pendant la visite du directeur"], ans: 1 },
+      { s: 3, q: "Qui aide Lincoln depuis l'extérieur au Panama dans la saison 3 ?", opts: ["Sofia Lugo", "Caroline Reynolds", "Christina Scofield", "Sheba"], ans: 0 },
+      { s: 3, q: "Quel est le rôle des gardes sur le périmètre de Sona ?", opts: ["Surveiller l'extérieur et tirer sur les évadés ou intrus", "Arbitrer les combats dans la cour", "Distribuer les repas dans les cellules", "Rédiger les peines des détenus"], ans: 0 },
+      { s: 3, q: "Quel est le nom de l'ancien détenu de Sona qui aide Michael / connaît la prison ?", opts: ["Lechero", "Henry Pope", "Don Self", "Roland Glenn"], ans: 0 },
+      { s: 3, q: "Pourquoi la saison 3 est-elle plus courte que la saison 1 ?", opts: ["À cause d'un changement de pays", "Elle compte 13 épisodes (saison raccourcie)", "Parce que l'action se passe en 2 jours", "Parce qu'il n'y a pas d'évasion"], ans: 1 },
+      { s: 3, q: "Quel personnage est capturé comme monnaie d'échange par Gretchen dans la saison 3 ?", opts: ["L.J. Burrows", "Henry Pope", "Alexander Mahone", "Fernando Sucre"], ans: 0 },
+      { s: 3, q: "Quelle est la relation entre Lechero et Lincoln Burrows ?", opts: ["Ils sont frères", "Aucun lien familial ; Lechero est le caïd de Sona", "Ils sont cousins", "Lechero est son avocat"], ans: 1 },
+      { s: 3, q: "Quel est le prénom du garçon / jeune détenu qui s'évade avec Michael, Whistler et Mahone ?", opts: ["McGrady", "L.J.", "Mike", "Aldo"], ans: 0 },
+      { s: 3, q: "Quel objectif principal guide Lincoln tout au long de la saison 3 ?", opts: ["Acheter un hôtel à Panama", "Faire évader Michael et Whistler pour sauver L.J. et Sofia", "Devenir capitaine des gardes de Sona", "Retrouver le butin de D.B. Cooper"], ans: 1 },
+
+      // SAISON 4 (73..96)
+      { s: 4, q: "Quel est le nom du dispositif / système secret que l'équipe doit récupérer dans la saison 4 ?", opts: ["Sona", "Scylla", "Ogygia", "Poseidon"], ans: 1 },
+      { s: 4, q: "Quel agent fédéral recrute Michael et son équipe dans la saison 4 ?", opts: ["Alexander Mahone", "Don Self", "Paul Kellerman", "William Kim"], ans: 1 },
+      { s: 4, q: "Dans quelle ville se déroule la majorité des opérations de la saison 4 ?", opts: ["New York", "Los Angeles", "Boston", "Seattle"], ans: 1 },
+      { s: 4, q: "Quel informaticien intègre l'équipe au début de la saison 4 ?", opts: ["Whip", "Roland Glenn", "McGrady", "Lechero"], ans: 1 },
+      { s: 4, q: "Qui est l'un des principaux dirigeants de la Compagnie dans la saison 4 ?", opts: ["Général Jonathan Krantz", "Henry Pope", "Fernando Sucre", "C-Note"], ans: 0 },
+      { s: 4, q: "Quelle identité T-Bag usurpe-t-il pour infiltrer la société Gate dans la saison 4 ?", opts: ["Kaniel Outis", "Cole Pfeiffer", "D.B. Cooper", "Terence Steadman"], ans: 1 },
+      { s: 4, q: "Quel est le lien de parenté exact entre Christina Scofield, Michael et Lincoln ?", opts: ["Elle est la mère biologique des deux", "Elle est la mère biologique de Michael, mais pas de Lincoln", "Elle est la sœur de Lincoln", "Elle est la tante de Sara"], ans: 1 },
+      { s: 4, q: "Quelle trahison commet Don Self dans la saison 4 ?", opts: ["Il livre la Compagnie à la police", "Il se retourne contre l'équipe pour tenter de revendre Scylla", "Il devient médecin à Fox River", "Il épouse Gretchen Morgan"], ans: 1 },
+      { s: 4, q: "Quel téléfilm / double épisode prolonge et conclut l'arc de la saison 4 ?", opts: ["Ogygia Rising", "The Final Break", "Sona Escape", "Poseidon Files"], ans: 1 },
+      { s: 4, q: "Quel personnage réapparaît vivante dans la saison 4 après avoir été crue morte ?", opts: ["Veronica Donovan", "Sara Tancredi", "Caroline Reynolds", "Sofia Lugo"], ans: 1 },
+      { s: 4, q: "Quel est le nom du fils de Michael et Sara qui naît à la fin de la saison 4 ?", opts: ["L.J.", "Mike", "Whip", "Aldo"], ans: 1 },
+      { s: 4, q: "Combien d'épisodes réguliers compte la saison 4 de Prison Break ?", opts: ["9 épisodes", "13 épisodes", "22 épisodes", "26 épisodes"], ans: 2 },
+      { s: 4, q: "Quel personnage de la saison 4 est un ancien agent du Service secret réapparaissant en fin de saison ?", opts: ["Paul Kellerman", "Lechero", "Whistler", "Whip"], ans: 0 },
+      { s: 4, q: "Quel est le nom de la société où T-Bag s'infiltre sous le nom de Cole Pfeiffer ?", opts: ["Sona", "Gate", "Fox River", "Ogygia"], ans: 1 },
+      { s: 4, q: "Pourquoi Michael accepte-t-il de travailler pour Don Self au début de la saison 4 ?", opts: ["Pour toucher une prime de 10 millions de dollars", "Pour obtenir la liberté / l'exonération de l'équipe en récupérant Scylla", "Pour devenir directeur du FBI", "Pour retourner à Sona"], ans: 1 },
+      { s: 4, q: "Quelle particularité a l'accès à Scylla dans la saison 4 ?", opts: ["Un seul mot de passe de 4 chiffres suffit", "Il nécessite plusieurs cartes / clés détenues par différents membres", "Il s'ouvre uniquement à minuit à Fox River", "Il est protégé par un code morse radio"], ans: 1 },
+      { s: 4, q: "Quel personnage aide Michael à faire évader Sara dans The Final Break ?", opts: ["Général Krantz", "Lincoln Burrows et Sucre", "Lechero", "Don Self"], ans: 1 },
+      { s: 4, q: "Quelle est la maladie de Michael révélée dans la saison 4 ?", opts: ["Une fracture du bassin", "Un problème / tumeur cérébral nécessitant une opération", "Une perte totale de l'ouïe", "Un diabète réel"], ans: 1 },
+      { s: 4, q: "Quel personnage fait équipe avec Michael et le groupe dans la saison 4 ?", opts: ["Alexander Mahone", "Lechero", "Sammy", "Bill Kim"], ans: 0 },
+      { s: 4, q: "Quel est le prénom de l'homme qui dirige la société Gate avant l'infiltration de T-Bag ?", opts: ["Un cadre / dirigeant de Gate remplacé par T-Bag", "Henry Pope", "Fernando Sucre", "McGrady"], ans: 0 },
+      { s: 4, q: "Quel rôle joue Christina Scofield dans la seconde moitié de la saison 4 ?", opts: ["Elle aide l'équipe sans condition", "Elle poursuit ses propres objectifs liés à Scylla et manipule l'entourage", "Elle devient médecin à Fox River", "Elle est gardienne à Sona"], ans: 1 },
+      { s: 4, q: "Lincoln Burrows devient-il président des États-Unis à la fin de la saison 4 ?", opts: ["Oui, dès l'épisode 20", "Non, Lincoln ne devient pas président", "Oui, après un vote à Sona", "Seulement pendant 24 heures"], ans: 1 },
+      { s: 4, q: "Où se déroule l'action principale de la saison 4 par rapport aux saisons en prison ?", opts: ["Entièrement à Fox River", "À l'extérieur, principalement à Los Angeles", "Entièrement au Yémen", "Sur un porte-avions"], ans: 1 },
+      { s: 4, q: "Que représente Scylla aux yeux de l'équipe dans la saison 4 ?", opts: ["Un simple lecteur MP3", "La clé pour faire tomber la Compagnie et obtenir leur pardon", "La carte du butin de D.B. Cooper", "Le registre de Sona"], ans: 1 },
+
+      // SAISON 5 (97..120)
+      { s: 5, q: "Dans quel pays se déroule l'essentiel de l'intrigue de la saison 5 ?", opts: ["En Irak", "Au Yémen", "En Jordanie", "Au Maroc"], ans: 1 },
+      { s: 5, q: "Quel est le nom de la prison où Michael est détenu dans la saison 5 ?", opts: ["Fox River", "Sona", "Ogygia", "Alcatraz"], ans: 2 },
+      { s: 5, q: "Sous quelle identité Michael est-il connu dans la saison 5 ?", opts: ["Cole Pfeiffer", "Kaniel Outis", "D.B. Cooper", "Terence Steadman"], ans: 1 },
+      { s: 5, q: "Qui accompagne Lincoln Burrows au Yémen dans la saison 5 ?", opts: ["T-Bag", "C-Note", "Alexander Mahone", "Paul Kellerman"], ans: 1 },
+      { s: 5, q: "Quel est le surnom du jeune détenu très proche de Michael à Ogygia ?", opts: ["Tweener", "Whip", "McGrady", "Sammy"], ans: 1 },
+      { s: 5, q: "Combien d'épisodes compte la saison 5 de Prison Break ?", opts: ["6 épisodes", "9 épisodes", "13 épisodes", "22 épisodes"], ans: 1 },
+      { s: 5, q: "Quel est le nom de code de l'adversaire principal de la saison 5 ?", opts: ["Scylla", "Poseidon", "Lechero", "Abruzzi"], ans: 1 },
+      { s: 5, q: "Quel est le vrai nom de « Poseidon » dans la saison 5 ?", opts: ["Don Self", "Jacob Anton Ness", "Jonathan Krantz", "James Whistler"], ans: 1 },
+      { s: 5, q: "Quel équipement T-Bag reçoit-il dans la saison 5 ?", opts: ["Un yacht au Panama", "Une prothèse de main avancée", "Un poste de directeur à Fox River", "Un passeport diplomatique américain"], ans: 1 },
+      { s: 5, q: "Qui aide Lincoln et C-Note sur place au Yémen dans la saison 5 ?", opts: ["Gretchen Morgan", "Sheba", "Veronica Donovan", "Sofia Lugo"], ans: 1 },
+      { s: 5, q: "Quel est le prénom du fils de Michael et Sara dans la saison 5 ?", opts: ["L.J.", "Mike", "Whip", "Aldo"], ans: 1 },
+      { s: 5, q: "Quel lien unit Whip à l'un des personnages historiques de la série ?", opts: ["Il est le fils de Fernando Sucre", "Il est le fils de T-Bag", "Il est le frère d'Alexander Mahone", "Il est le neveu d'Henry Pope"], ans: 1 },
+      { s: 5, q: "Quel est le sens du nom « Kaniel Outis » dans la saison 5 ?", opts: ["Un nom de ville au Yémen", "Une référence à « Personne » / l'identité construite autour de Michael", "Le nom d'un garde d'Ogygia", "Le nom d'un navire américain"], ans: 1 },
+      { s: 5, q: "Quel sort connaît Whip à la fin de la saison 5 ?", opts: ["Il devient directeur d'Ogygia", "Il est tué lors de l'affrontement final", "Il part s'installer à Fox River", "Il devient le nouveau Poseidon"], ans: 1 },
+      { s: 5, q: "Comment Lincoln et C-Note obtiennent-ils le premier indice que Michael est vivant ?", opts: ["Un appel vidéo depuis Sona", "Un indice / photo transmis ou retrouvé lié à T-Bag", "Un article dans le journal de Fox River", "Un message laissé dans un origami à Chicago"], ans: 1 },
+      { s: 5, q: "Quel personnage réapparaît pour aider l'équipe dans la saison 5 ?", opts: ["Fernando Sucre", "John Abruzzi", "Brad Bellick", "Veronica Donovan"], ans: 0 },
+      { s: 5, q: "Quel personnage est arrêté / condamné à la fin de la saison 5 pour ses crimes ?", opts: ["Michael Scofield", "Jacob Anton Ness (« Poseidon »)", "Lincoln Burrows", "Fernando Sucre"], ans: 1 },
+      { s: 5, q: "Quel est le statut final de Michael Scofield à la fin de la saison 5 ?", opts: ["Il reste enfermé à Ogygia", "Il est innocenté / libéré et retrouve sa famille", "Il devient sénateur de l'Illinois", "Il repart à Sona"], ans: 1 },
+      { s: 5, q: "Quel personnage reste fidèle à Michael à Ogygia jusqu'à l'évasion ?", opts: ["Whip", "Don Self", "Roland Glenn", "Bill Kim"], ans: 0 },
+      { s: 5, q: "Dans quel contexte se déroule la fuite au Yémen dans la saison 5 ?", opts: ["Un hiver polaire", "Un contexte de conflit / guerre et d'instabilité régionale", "Une éclipse solaire de six mois", "Une quarantaine liée à une tempête tropicale"], ans: 1 },
+      { s: 5, q: "Quelle est la prison principale de la saison 5 ?", opts: ["Fox River", "Ogygia", "Sona", "Le Montana"], ans: 1 },
+      { s: 5, q: "Quel est le lien entre Jacob Anton Ness et Sara Tancredi avant d'être démasqué ?", opts: ["Il est son frère", "Il est son mari / compagnon", "Il est son médecin", "Il est son avocat"], ans: 1 },
+      { s: 5, q: "Quel personnage aide à transporter / protéger les proches au Yémen aux côtés de Lincoln ?", opts: ["C-Note et Sheba", "Lechero et Sammy", "Brad Bellick et Pope", "Don Self et Roland"], ans: 0 },
+      { s: 5, q: "Pourquoi Michael a-t-il été enfermé sous le nom de Kaniel Outis ?", opts: ["Pour voler un tableau au Louvre", "Il a été manipulé / piégé par Poseidon pour travailler dans l'ombre", "Pour diriger la police du Yémen", "Pour tourner un documentaire"], ans: 1 }
+    ];
+
+    let sessionQuestions = [];
+    let currentIdx = 0;
+    let currentOptions = [];
+    let selectedChoiceIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let results = [];
+    let answered = false;
+
+    let audioOn = true;
+    let audioCtx = null;
+
+    function tone(freq = 540, dur = 0.08, type = "sine") {
+      if (!audioOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.getElementById("audioBtn").textContent = audioOn ? "AUDIO : ACTIF" : "AUDIO : MUET";
+      if (audioOn) tone(660, 0.1);
+    }
+
+    function goHome() {
+      document.getElementById("scoreOverlay").classList.add("hidden");
+      document.getElementById("quizPanel").classList.add("hidden");
+      document.getElementById("homePanel").classList.remove("hidden");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom20() {
+      return shuffleArray(QUIZ_BANK).slice(0, 20);
+    }
+
+    function buildShuffledChoices(item) {
+      const tagged = item.opts.map((text, idx) => ({
+        text,
+        isCorrect: idx === item.ans
+      }));
+      return shuffleArray(tagged);
+    }
+
+    function startQuiz() {
+      sessionQuestions = pickRandom20();
+      currentIdx = 0;
+      score = 0;
+      streak = 0;
+      results = new Array(20).fill(null);
+
+      document.getElementById("scoreStat").textContent = "0";
+      document.getElementById("streakStat").textContent = "0";
+      document.getElementById("scoreOverlay").classList.add("hidden");
+
+      document.getElementById("homePanel").classList.add("hidden");
+      document.getElementById("quizPanel").classList.remove("hidden");
+      tone(760, 0.14, "triangle");
+      loadRound();
+    }
+
+    function renderStrip() {
+      const strip = document.getElementById("roundsStrip");
+      strip.innerHTML = "";
+      for (let i = 0; i < 20; i++) {
+        const seg = document.createElement("div");
+        let cls = "round-seg";
+        if (results[i] === true) cls += " good";
+        else if (results[i] === false) cls += " bad";
+        if (i === currentIdx && currentIdx < 20) cls += " now";
+        seg.className = cls;
+        strip.appendChild(seg);
+      }
+    }
+
+    function loadRound() {
+      const item = sessionQuestions[currentIdx];
+      currentOptions = buildShuffledChoices(item);
+      selectedChoiceIdx = 0;
+      answered = false;
+
+      document.getElementById("roundStat").textContent = `${String(currentIdx + 1).padStart(2, "0")} / 20`;
+      document.getElementById("topRoundLabel").textContent = `MANCHE ${String(currentIdx + 1).padStart(2, "0")} / 20 · QUIZZ`;
+      document.getElementById("seasonTag").textContent = `SAISON 0${item.s}`;
+      document.getElementById("questionText").textContent = item.q;
+      document.getElementById("scoreOverlay").classList.add("hidden");
+
+      renderChoices();
+
+      document.getElementById("verdictBadge").textContent = "EN ATTENTE";
+      document.getElementById("verdictBadge").style.color = "var(--amber)";
+      const box = document.getElementById("statusBox");
+      box.className = "status-box";
+      box.textContent = "Choisissez Réponse 1, Réponse 2, Réponse 3 ou Réponse 4, puis cliquez sur Valider.";
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.onclick = validateAnswer;
+      valBtn.disabled = false;
+      valBtn.textContent = "VALIDER RÉPONSE 1 →";
+
+      renderStrip();
+    }
+
+    function renderChoices() {
+      const grid = document.getElementById("choicesGrid");
+      grid.innerHTML = "";
+
+      currentOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn" + (idx === selectedChoiceIdx ? " selected" : "");
+        btn.id = `choiceBtn_${idx}`;
+        btn.disabled = answered;
+        btn.onclick = () => selectChoice(idx);
+
+        btn.innerHTML = `
+          <span class="choice-tag">RÉPONSE ${idx + 1}</span>
+          <span class="choice-text">${opt.text}</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectChoice(idx) {
+      if (answered) return;
+      selectedChoiceIdx = idx;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`choiceBtn_${i}`);
+        if (el) el.classList.toggle("selected", i === idx);
+      }
+      document.getElementById("selectionStatus").textContent = `RÉPONSE ${idx + 1}`;
+      document.getElementById("validateBtn").textContent = `VALIDER RÉPONSE ${idx + 1} →`;
+      tone(620, 0.05);
+    }
+
+    function hideScoreOverlay() {
+      document.getElementById("scoreOverlay").classList.add("hidden");
+    }
+
+    function validateAnswer() {
+      if (answered) return;
+      answered = true;
+
+      const chosen = currentOptions[selectedChoiceIdx];
+      const correctIndex = currentOptions.findIndex(o => o.isCorrect);
+      const isRight = Boolean(chosen && chosen.isCorrect);
+      results[currentIdx] = isRight;
+
+      if (isRight) {
+        score++;
+        streak++;
+        tone(680, 0.18, "triangle");
+      } else {
+        streak = 0;
+        tone(220, 0.25, "sawtooth");
+      }
+
+      document.getElementById("scoreStat").textContent = String(score);
+      document.getElementById("streakStat").textContent = String(streak);
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`choiceBtn_${i}`);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === correctIndex) btn.classList.add("reveal-correct");
+        else if (i === selectedChoiceIdx && !isRight) btn.classList.add("reveal-wrong");
+      }
+
+      const rightLabel = `Réponse ${correctIndex + 1} (${currentOptions[correctIndex].text})`;
+      const box = document.getElementById("statusBox");
+      box.className = "status-box " + (isRight ? "ok" : "ko");
+      box.textContent = isRight
+        ? `✓ BONNE RÉPONSE ! ${rightLabel}.`
+        : `✕ MAUVAISE RÉPONSE. La bonne réponse était : ${rightLabel}.`;
+
+      document.getElementById("verdictBadge").textContent = isRight ? "VALIDÉ" : "RATÉ";
+      document.getElementById("verdictBadge").style.color = isRight ? "var(--emerald)" : "var(--crimson)";
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.textContent = currentIdx < 19 ? "MANCHE SUIVANTE →" : "VOIR LE SCORE FINAL →";
+      valBtn.onclick = nextStep;
+      renderStrip();
+    }
+
+    function nextStep() {
+      if (currentIdx < 19) {
+        currentIdx++;
+        loadRound();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById("topRoundLabel").textContent = "FIN DU JEU #08 · BILAN SUR 20 MANCHES";
+      document.getElementById("seasonTag").textContent = "BASE 120 QUESTIONS · SAISONS 1 À 5";
+      document.getElementById("questionText").textContent = `Partie terminée ! Score final : ${score} / 20.`;
+      document.getElementById("choicesGrid").innerHTML = "";
+
+      const valBtn = document.getElementById("validateBtn");
+      valBtn.disabled = false;
+      valBtn.textContent = "↺ NOUVEAU TIRAGE DE 20 QUESTIONS";
+      valBtn.onclick = startQuiz;
+
+      const scoreEl = document.getElementById("overlayBigScore");
+      scoreEl.textContent = `${score} / 20`;
+      scoreEl.style.color = score >= 10 ? "var(--emerald)" : "var(--amber)";
+      document.getElementById("overlayVerdict").textContent = `RÉSULTAT FINAL DU CHAT : ${score} BONNES RÉPONSES SUR 20`;
+      document.getElementById("overlaySub").textContent = `SÉRIE FINALE : ${streak} · BASE DE 120 QUESTIONS`;
+      document.getElementById("scoreOverlay").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

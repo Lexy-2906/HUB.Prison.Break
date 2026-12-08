@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISON BREAK · SAISON 2 — LA CAVALE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #050709;
+      --panel-dark: rgba(11, 15, 20, 0.94);
+      --panel-elevated: rgba(17, 23, 30, 0.96);
+      --border-subtle: rgba(216, 173, 94, 0.22);
+      --border-steel: rgba(120, 145, 168, 0.25);
+      --amber: #e2a84b;
+      --amber-glow: rgba(226, 168, 75, 0.28);
+      --crimson: #e13646;
+      --crimson-glow: rgba(225, 54, 70, 0.35);
+      --emerald: #22c55e;
+      --steel-blue: #569cd6;
+      --text-main: #f1f5f9;
+      --text-muted: #8b9bb0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(35, 25, 14, 0.48) 0%, rgba(8, 11, 15, 0.95) 55%, #040507 100%);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain pellicule 35mm + Vignette Cinéma */
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 998;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: grainAnim 0.55s steps(4) infinite;
+    }
+
+    @keyframes grainAnim {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, -1%); }
+      50% { transform: translate(1%, 2%); }
+      75% { transform: translate(-1%, 1%); }
+      100% { transform: translate(2%, -2%); }
+    }
+
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 997;
+      background: radial-gradient(circle at center, transparent 60%, rgba(2, 3, 5, 0.9) 100%);
+    }
+
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 996;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+      );
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* EN-TÊTE FILM NOIR / SATELLITE FBI */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .fbi-seal {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid var(--amber);
+      background: rgba(226, 168, 75, 0.08);
+      display: grid;
+      place-items: center;
+      position: relative;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      box-shadow: 0 0 22px var(--amber-glow);
+    }
+
+    .fbi-seal span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--amber);
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      color: var(--crimson);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: 3px;
+      margin: 2px 0 0;
+      line-height: 1;
+      color: var(--text-main);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      background: var(--panel-elevated);
+      border: 1px solid var(--border-steel);
+      color: var(--text-main);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: all 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--amber);
+      background: rgba(226, 168, 75, 0.12);
+      color: var(--amber);
+    }
+
+    .hud-btn.hub-btn {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .hud-btn.hub-btn:hover {
+      background: rgba(34, 197, 94, 0.2);
+      color: #fff;
+    }
+
+    .dev-signature {
+      background: linear-gradient(90deg, rgba(226, 168, 75, 0.16), rgba(17, 23, 30, 0.95));
+      border: 1px solid rgba(226, 168, 75, 0.55);
+      color: var(--amber);
+      padding: 9px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      box-shadow: 0 0 18px rgba(226, 168, 75, 0.15);
+    }
+
+    /* ÉCRAN D'ACCUEIL & BRIEFING RÈGLES */
+    .home-view {
+      max-width: 1020px;
+      margin: 24px auto;
+      background: var(--panel-dark);
+      border: 1px solid var(--border-subtle);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .classified-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--crimson);
+      border: 1px solid rgba(225, 54, 70, 0.55);
+      background: rgba(225, 54, 70, 0.1);
+      padding: 6px 12px;
+      margin-bottom: 14px;
+    }
+
+    .home-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5.5vw, 56px);
+      letter-spacing: 3px;
+      margin: 0 0 12px;
+      line-height: 0.98;
+      color: #fff;
+    }
+
+    .home-synopsis {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      border-left: 3px solid var(--amber);
+      padding-left: 18px;
+      margin-bottom: 28px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .rule-card {
+      background: rgba(15, 21, 28, 0.9);
+      border: 1px solid var(--border-steel);
+      padding: 18px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .rule-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .rule-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .rule-body {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* BARRE DES 15 MANCHES */
+    .rounds-bar {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .round-step {
+      height: 10px;
+      background: #141c24;
+      border: 1px solid #293645;
+      transform: skewX(-20deg);
+      transition: all 0.3s ease;
+    }
+
+    .round-step.completed {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+    }
+
+    .round-step.current {
+      background: var(--amber);
+      border-color: var(--amber);
+      box-shadow: 0 0 12px var(--amber);
+    }
+
+    /* JAUGES TACTIQUES */
+    .gauges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .gauge-box {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-steel);
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+    }
+
+    .gauge-box.mahone-box {
+      border-left-color: var(--crimson);
+    }
+
+    .gauge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .gauge-track {
+      height: 8px;
+      background: #090d12;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+    }
+
+    /* GRILLE PRINCIPALE */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 18px;
+    }
+
+    .tactical-panel {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-steel);
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .panel-topbar {
+      background: var(--panel-elevated);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border-steel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+    }
+
+    /* RADAR SATELLITE USA -> PANAMA */
+    .radar-wrapper {
+      padding: 14px 18px 6px;
+      background: #070b10;
+      border-bottom: 1px solid var(--border-steel);
+    }
+
+    .radar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid rgba(226, 168, 75, 0.25);
+      border-radius: 4px;
+      background: radial-gradient(circle at 55% 45%, #0e1924 0%, #05080c 100%);
+    }
+
+    @keyframes radarPing {
+      0% { r: 6; opacity: 0.95; stroke-width: 2; }
+      100% { r: 26; opacity: 0; stroke-width: 0.5; }
+    }
+
+    .pulse-gold {
+      animation: radarPing 2s ease-out infinite;
+    }
+
+    .pulse-red {
+      animation: radarPing 1.5s ease-out infinite;
+    }
+
+    #pinScofield, #pinMahone {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .radar-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 2px 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* BRIEFING NARRATIF & CHOIX */
+    .briefing-content {
+      padding: 18px 20px 22px;
+    }
+
+    .live-banner {
+      background: rgba(226, 168, 75, 0.12);
+      border: 1px solid rgba(226, 168, 75, 0.65);
+      color: var(--amber);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      animation: borderPulse 1.6s infinite;
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .location-stamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--crimson);
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .chapter-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+      margin: 0 0 10px;
+      color: #fff;
+      line-height: 1.05;
+    }
+
+    .chapter-story {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: #d8e1eb;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--amber);
+      padding: 12px 16px;
+      margin: 0 0 18px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .strategy-card {
+      background: #0e141c;
+      border: 1px solid #2a394a;
+      color: var(--text-main);
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 132px;
+    }
+
+    .strategy-card:hover:not(:disabled) {
+      border-color: var(--amber);
+      background: #151e29;
+      transform: translateY(-2px);
+    }
+
+    .strategy-card.selected {
+      border: 2px solid var(--amber);
+      background: rgba(226, 168, 75, 0.13);
+      box-shadow: 0 0 22px rgba(226, 168, 75, 0.22);
+    }
+
+    .strategy-card:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .card-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      color: #a8b8c8;
+      line-height: 1.45;
+    }
+
+    /* COLONNE DROITE : VALIDATION & RAPPORT FBI */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-body {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .action-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 15px 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.2s ease;
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #140e04;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #f2be68;
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .btn-crimson:hover:not(:disabled) {
+      background: #f44b5b;
+    }
+
+    /* RAPPORT DE CONSÉQUENCE */
+    .report-container {
+      padding: 16px 18px;
+    }
+
+    .consequence-box {
+      background: #080c11;
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      min-height: 110px;
+    }
+
+    .consequence-box.danger {
+      border-left-color: var(--crimson);
+      background: rgba(225, 54, 70, 0.12);
+    }
+
+    .consequence-box.safe {
+      border-left-color: var(--emerald);
+      background: rgba(34, 197, 94, 0.09);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .gauges-grid {
+        grid-template-columns: 1fr;
+      }
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain"></div>
+  <div class="scanline-overlay"></div>
+  <div class="vignette-overlay"></div>
+
+  <div class="container">
+    <!-- EN-TÊTE -->
+    <header>
+      <div class="brand-group">
+        <div class="fbi-seal"><span>S2</span></div>
+        <div>
+          <div class="kicker">CELLULE DE CRISE FBI · TRAQUE DES HUIT DE FOX RIVER</div>
+          <h1>SAISON 2 · LA CAVALE</h1>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <a href="index.html" class="hud-btn hub-btn">⌂ HUB DES JEUX</a>
+        <button type="button" class="hud-btn" id="audioToggleBtn" onclick="toggleAudio()">AUDIO : ACTIF</button>
+        <button type="button" class="hud-btn" onclick="resetToHome()">↺ RÉINITIALISER</button>
+        <div class="dev-signature">DÉVELOPPÉ PAR LEXY.DEV</div>
+      </div>
+    </header>
+
+    <!-- ÉCRAN D'ACCUEIL & RÈGLES DU JEU -->
+    <section class="home-view" id="homeView">
+      <div class="classified-stamp">● MANDAT FÉDÉRAL N° 84-FR · OPÉRATION CHASSE À L'HOMME</div>
+      <h2 class="home-title">PRISON BREAK : LA TRAQUE DE MAHONE</h2>
+      <p class="home-synopsis">
+        Les murs de Fox River sont derrière eux, mais la véritable épreuve commence. Michael Scofield et Lincoln Burrows traversent les États-Unis vers les 5 millions de dollars de D.B. Cooper et le Panama, tandis que l'agent spécial du FBI Alexander Mahone décrypte un à un les tatouages de Michael.
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-tag">PROTOCOLE 01 · 15 MANCHES</div>
+          <div class="rule-heading">De Joliet jusqu'au Panama</div>
+          <p class="rule-body">Survivez à 15 étapes critiques de la cavale : Oswego, le ranch Double K en Utah, le désert de Bolshoi Booze et la frontière panaméenne.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-tag">PROTOCOLE 02 · SONDAGE LIVE A / B</div>
+          <div class="rule-heading">Aucun indice sous les choix</div>
+          <p class="rule-body">Le chat TikTok tranche librement entre la Stratégie A et la Stratégie B à l'instinct pur, sans aide affichée.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-tag">PROTOCOLE 03 · RADAR FBI</div>
+          <div class="rule-heading">Distance de l'Agent Mahone</div>
+          <p class="rule-body">Mahone démarre à 75 km de votre position. Chaque erreur rapproche le FBI sur la carte satellite. À 0 km, l'équipe est capturée.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-tag">PROTOCOLE 04 · PIÈGES MORTELS</div>
+          <div class="rule-heading">Attention à l'embuscade</div>
+          <p class="rule-body">Certaines décisions imprudentes déclenchent un échec critique immédiat sous le feu des agents fédéraux ou du Cartel.</p>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn btn-amber" style="font-size: 18px; padding: 18px;" onclick="startManhunt()">
+        ▶ LANCER LA TRAQUE (MANCHE 01 / 15)
+      </button>
+    </section>
+
+    <!-- INTERFACE DE JEU (15 MANCHES) -->
+    <div id="gameView" class="hidden">
+      <!-- BARRE DE PROGRESSION 15 MANCHES -->
+      <div class="rounds-bar" id="roundsBar"></div>
+
+      <!-- 3 JAUGES DE SURVIE -->
+      <div class="gauges-grid">
+        <div class="gauge-box mahone-box">
+          <div class="gauge-header">
+            <span>DISTANCE DE MAHONE (FBI)</span>
+            <span id="mahoneDistText" style="color: var(--crimson);">75 KM</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="mahoneDistFill" style="width: 75%; background: var(--crimson);"></div>
+          </div>
+        </div>
+
+        <div class="gauge-box">
+          <div class="gauge-header">
+            <span>COUVERTURE &amp; DISCRÉTION</span>
+            <span id="coverText" style="color: var(--amber);">85%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="coverFill" style="width: 85%; background: var(--amber);"></div>
+          </div>
+        </div>
+
+        <div class="gauge-box">
+          <div class="gauge-header">
+            <span>FONDS &amp; RESSOURCES</span>
+            <span id="fundsText" style="color: var(--emerald);">80%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="fundsFill" style="width: 80%; background: var(--emerald);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESPACE PRINCIPAL -->
+      <div class="workspace-grid">
+        <!-- COLONNE GAUCHE : RADAR SATELLITE + BRIEFING + CHOIX -->
+        <section class="tactical-panel">
+          <div class="panel-topbar">
+            <span id="roundHeaderLabel">MANCHE 01 / 15 · TRAQUE FÉDÉRALE</span>
+            <span id="radarCoords">SATELLITE FBI · SECTEUR ILLINOIS</span>
+          </div>
+
+          <!-- CARTE RADAR SATELLITE USA -> PANAMA -->
+          <div class="radar-wrapper">
+            <svg class="radar-svg" viewBox="0 0 760 195" role="img" aria-label="Carte radar satellite de la cavale de Joliet au Panama">
+              <defs>
+                <pattern id="satGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <path d="M 38 0 L 0 0 0 38" fill="none" stroke="rgba(226, 168, 75, 0.08)" stroke-width="0.8" />
+                </pattern>
+              </defs>
+              <rect width="760" height="195" fill="url(#satGrid)" />
+
+              <!-- Silhouette stylisée continentale -->
+              <path
+                d="M 55 32 L 690 28 L 715 95 L 610 132 L 485 135 L 445 162 L 560 182 L 545 190 L 415 168 L 365 135 L 125 130 L 62 85 Z"
+                fill="rgba(30, 46, 64, 0.35)"
+                stroke="rgba(120, 145, 168, 0.3)"
+                stroke-width="1.2"
+              />
+
+              <!-- Tracé de fuite complet -->
+              <polyline
+                points="635,62 545,78 445,88 265,76 320,124 440,152 548,180"
+                fill="none"
+                stroke="rgba(226, 168, 75, 0.35)"
+                stroke-width="2.5"
+                stroke-dasharray="5 5"
+              />
+
+              <!-- Points étapes clés -->
+              <g font-family="JetBrains Mono, monospace" font-size="9" fill="#8b9bb0">
+                <circle cx="635" cy="62" r="3.5" fill="#e2a84b" />
+                <text x="635" y="51" text-anchor="middle">JOLIET (IL)</text>
+
+                <circle cx="545" cy="78" r="3.5" fill="#e2a84b" />
+                <text x="545" y="67" text-anchor="middle">OSWEGO</text>
+
+                <circle cx="445" cy="88" r="3.5" fill="#e2a84b" />
+                <text x="445" y="102" text-anchor="middle">ST. LOUIS</text>
+
+                <circle cx="265" cy="76" r="4" fill="#22c55e" />
+                <text x="265" y="64" text-anchor="middle" fill="#4ade80">UTAH · 5M$</text>
+
+                <circle cx="320" cy="124" r="3.5" fill="#e2a84b" />
+                <text x="285" y="140" text-anchor="middle">BOLSHOI BOOZE</text>
+
+                <circle cx="440" cy="152" r="3.5" fill="#e2a84b" />
+                <text x="405" y="166" text-anchor="middle">MEXIQUE</text>
+
+                <circle cx="548" cy="180" r="4.5" fill="#22c55e" />
+                <text x="605" y="183" text-anchor="middle" fill="#4ade80">PANAMA · EXTRACTION</text>
+              </g>
+
+              <!-- Marqueur Agent Mahone (Rouge FBI) -->
+              <g id="pinMahone" transform="translate(675 56)">
+                <circle r="14" fill="none" stroke="#e13646" class="pulse-red" />
+                <circle r="5.5" fill="#e13646" stroke="#fff" stroke-width="1.5" />
+                <text y="-10" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="bold">MAHONE</text>
+              </g>
+
+              <!-- Marqueur Équipe Scofield (Or) -->
+              <g id="pinScofield" transform="translate(635 62)">
+                <circle r="16" fill="none" stroke="#e2a84b" class="pulse-gold" />
+                <circle r="6" fill="#e2a84b" stroke="#050709" stroke-width="1.5" />
+                <text y="17" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="bold">SCOFIELD</text>
+              </g>
+            </svg>
+
+            <div class="radar-legend">
+              <span><strong style="color: var(--amber);">● ÉQUIPE SCOFIELD</strong> · POSITION ACTUELLE</span>
+              <span><strong style="color: var(--crimson);">● AGENT MAHONE</strong> · UNITÉ FÉDÉRALE</span>
+              <span id="gapIndicator" style="color: var(--text-main);">ÉCART : 75 KM</span>
+            </div>
+          </div>
+
+          <!-- BRIEFING & CHOIX A / B -->
+          <div class="briefing-content">
+            <div class="live-banner">⚡ VOTEZ A OU B DANS LE CHAT TIKTOK POUR DÉCIDER DE LA SUITE DE LA CAVALE ⚡</div>
+            <div class="location-stamp" id="locationStamp">SECTEUR : JOLIET, ILLINOIS · 04H15 DU MATIN</div>
+            <h2 class="chapter-title" id="chapterTitle">LA TRAQUE COMMENCE</h2>
+            <p class="chapter-story" id="chapterStory">Chargement du dossier fédéral...</p>
+
+            <!-- CHOIX STRATÉGIQUES SANS INDICES -->
+            <div class="choices-grid" id="choicesGrid">
+              <button type="button" class="strategy-card selected" id="cardA" onclick="selectStrategy('A')">
+                <div class="card-code">STRATÉGIE A · VOTE DU CHAT</div>
+                <div class="card-title" id="titleA">Option A</div>
+                <div class="card-desc" id="descA">Description A</div>
+              </button>
+
+              <button type="button" class="strategy-card" id="cardB" onclick="selectStrategy('B')">
+                <div class="card-code">STRATÉGIE B · VOTE DU CHAT</div>
+                <div class="card-title" id="titleB">Option B</div>
+                <div class="card-desc" id="descB">Description B</div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLONNE DROITE : VALIDATION & RAPPORT D'INTERCEPTION -->
+        <aside class="right-column">
+          <div class="tactical-panel">
+            <div class="panel-topbar">
+              <span>DÉCISION DU CHAT</span>
+              <span id="decisionStatusLabel">MODE LIBRE</span>
+            </div>
+            <div class="action-body">
+              <p class="action-hint">
+                Sélectionnez la stratégie choisie par le chat (<strong>A</strong> ou <strong>B</strong>), puis validez pour appliquer l'impact sur la traque.
+              </p>
+              <button type="button" class="cta-btn btn-crimson" id="validateChoiceBtn" onclick="validateDecision()">
+                VALIDER LA STRATÉGIE A →
+              </button>
+            </div>
+          </div>
+
+          <div class="tactical-panel">
+            <div class="panel-topbar">
+              <span>INTERCEPTION RADIO FBI</span>
+              <span id="threatBadge" style="color: var(--emerald);">SIGNAL : STABLE</span>
+            </div>
+            <div class="report-container">
+              <div class="consequence-box" id="consequenceDisplay">
+                Laissez votre chat voter pour la Stratégie A ou la Stratégie B, puis cliquez sur Valider.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const roundsData = [
+      {
+        coords: "SATELLITE FBI · JOLIET, ILLINOIS",
+        loc: "MANCHE 01 / 15 · FORÊT DE JOLIET · AUBE",
+        title: "LES CHIENS DE BELLICK",
+        story: "L'avion d'Abruzzi a décollé sans vous. Le capitaine Bellick et ses chiens pisteurs ratissent les bois de Joliet à moins de 500 mètres. Comment semer les équipes au sol ?",
+        A: {
+          title: "Sauter dans un train de marchandises",
+          desc: "Bondir à bord d'un convoi ferroviaire en mouvement vers le nord de l'Illinois.",
+          effects: { mahone: 10, cover: 5, funds: 0 },
+          msg: "Les chiens perdent votre trace sur les rails métalliques. L'équipe s'éloigne de Joliet avec 10 km d'avance supplémentaire.",
+          status: "safe"
+        },
+        B: {
+          title: "Voler une voiture sur la nationale",
+          desc: "Braquer le premier véhicule isolé sur la route 66 pour foncer plein ouest.",
+          effects: { mahone: -20, cover: -20, funds: 0 },
+          msg: "Le signalement du véhicule est diffusé sur toutes les ondes FBI en 4 minutes ! Mahone réduit l'écart de 20 km.",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · OSWEGO, ILLINOIS",
+        loc: "MANCHE 02 / 15 · BOX DE STOCKAGE D'OSWEGO",
+        title: "LA PLANQUE DE MICHAEL",
+        story: "Michael a loué un box à Oswego contenant des faux passeports, des vêtements civils et de l'argent liquide. Mais l'agent Mahone vient d'arriver en ville.",
+        A: {
+          title: "Entrer par le toit du hangar la nuit",
+          desc: "Attendre 2h du matin pour fracturer la trappe de ventilation sans passer devant l'accueil.",
+          effects: { mahone: 5, cover: 10, funds: 15 },
+          msg: "Infiltration silencieuse réussie : l'équipe récupère les faux papiers et les fonds de réserve.",
+          status: "safe"
+        },
+        B: {
+          title: "Se présenter au guichet sous faux nom",
+          desc: "Récupérer la clé auprès du gardien de jour pour gagner du temps.",
+          effects: { mahone: -25, cover: -15, funds: 10 },
+          msg: "Le gardien reconnaît le portrait-robot diffusé à la télévision et alerte directement le FBI !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · ST. LOUIS, MISSOURI",
+        loc: "MANCHE 03 / 15 · PONT SUR LE MISSISSIPPI",
+        title: "L'ANALYSE DES TATOUAGES",
+        story: "Alexander Mahone a percé le code du tatouage 'Ripe Chance Woods' : il sait que vous cherchez une voiture enterrée dans un cimetière d'Oswego.",
+        A: {
+          title: "Piéger une fausse voiture avec de l'explosif",
+          desc: "Laisser un leurre pour occuper le FBI pendant que vous prenez la route de l'Utah.",
+          effects: { mahone: 15, cover: 5, funds: -10 },
+          msg: "Coup de génie de Michael : Mahone perd une demi-journée précieuse sur la fausse piste !",
+          status: "safe"
+        },
+        B: {
+          title: "Retourner récupérer le véhicule enterré",
+          desc: "Tenter d'extraire la voiture malgré la présence confirmée des fédéraux.",
+          fatal: true,
+          msg: "ÉCHEC CRITIQUE : L'équipe d'intervention du FBI encercle le cimetière et capture Michael et Lincoln sur place !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · TOOELE, UTAH",
+        loc: "MANCHE 04 / 15 · ROUTE VERS L'UTAH",
+        title: "L'ALLIANCE AVEC T-BAG",
+        story: "T-Bag détient la carte menant aux 5 millions de dollars de D.B. Cooper, mais il a mémorisé l'adresse et détruit le papier.",
+        A: {
+          title: "Le garder sous surveillance armée",
+          desc: "Faire route ensemble jusqu'au ranch Double K en le surveillant jour et nuit.",
+          effects: { mahone: -5, cover: -5, funds: 5 },
+          msg: "Tension extrême dans la voiture, mais T-Bag vous guide jusqu'à la ville de Tooele.",
+          status: "safe"
+        },
+        B: {
+          title: "L'abandonner ligoté dans un motel",
+          desc: "Tenter de retrouver le ranch seuls en interrogeant les habitants.",
+          effects: { mahone: -15, cover: -15, funds: -15 },
+          msg: "Sans la carte, vous perdez 24 heures à chercher dans tout le comté pendant que T-Bag file vers le magot !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · DOUBLE K RANCH, UTAH",
+        loc: "MANCHE 05 / 15 · MAISON DE JEANETTE OWENS",
+        title: "LES 5 MILLIONS DE D.B. COOPER",
+        story: "Le magot est enterré sous le garage d'une maison désormais habitée par une femme et sa fille, alors que le shérif local passe régulièrement.",
+        A: {
+          title: "Se faire passer pour des électriciens",
+          desc: "Simuler une réparation urgente sur le compteur du garage pour creuser en paix.",
+          effects: { mahone: 0, cover: 10, funds: 20 },
+          msg: "La couverture tient ! Le sac contenant les 5 millions de dollars est exhumé sous la dalle.",
+          status: "safe"
+        },
+        B: {
+          title: "Prendre les habitantes en otage",
+          desc: "Verrouiller toute la maison sous la menace d'une arme pour creuser plus vite.",
+          effects: { mahone: -25, cover: -25, funds: 15 },
+          msg: "L'arrivée surprise du shérif déclenche une fusillade ! Le FBI localise immédiatement votre position.",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · SOUS-SOL DOUBLE K, UTAH",
+        loc: "MANCHE 06 / 15 · LA TRAHISON DU SAC",
+        title: "SUCRE BRAQUE L'ÉQUIPE",
+        story: "Au moment de remonter le sac des 5 millions, Fernando Sucre pointe une arme sur vous et exige tout l'argent pour sauver Maricruz.",
+        A: {
+          title: "Feindre la reddition et suivre son plan",
+          desc: "Jouer la comédie prévue secrètement entre Michael et Sucre pour piéger T-Bag.",
+          effects: { mahone: 5, cover: 5, funds: 10 },
+          msg: "Stratégie brillante : T-Bag tombe dans le panneau tandis que vous mettez l'argent en lieu sûr.",
+          status: "safe"
+        },
+        B: {
+          title: "Ouvrir le feu pour garder le sac",
+          desc: "Tenter de désarmer Sucre par la force dans le garage.",
+          effects: { mahone: -20, cover: -15, funds: -25 },
+          msg: "Les coups de feu alertent tout le quartier et T-Bag en profite pour s'enfuir avec le vrai sac !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · SECTEUR UTAH-COLORADO",
+        loc: "MANCHE 07 / 15 · INTERROGATOIRE FÉDÉRAL",
+        title: "LE SACRIFICE DE TWEENER",
+        story: "Tweener a été capturé par Mahone à la station-service. L'agent fédéral lui propose un marché : votre localisation contre une réduction de peine.",
+        A: {
+          title: "Changer immédiatement d'itinéraire",
+          desc: "Abandonner le véhicule et couper à travers les pistes désertiques du Nouveau-Mexique.",
+          effects: { mahone: 10, cover: 10, funds: -10 },
+          msg: "Tweener refuse de parler, mais votre changement de cap brouille définitivement les radars de Mahone.",
+          status: "safe"
+        },
+        B: {
+          title: "Rester sur l'autoroute principale",
+          desc: "Faire confiance à la loyauté de Tweener et maintenir la vitesse maximale.",
+          effects: { mahone: -20, cover: -15, funds: 0 },
+          msg: "Les caméras de péage repèrent votre plaque ! Les hélicoptères du FBI convergent vers votre secteur.",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · GILA, NOUVEAU-MEXIQUE",
+        loc: "MANCHE 08 / 15 · RENDEZ-VOUS CODÉ",
+        title: "BOLSHOI BOOZE",
+        story: "En inversant le tatouage 'Bolshoi Booze', Michael obtient les coordonnées GPS d'un point de rencontre dans le désert pour acheter un avion vers le Mexique.",
+        A: {
+          title: "Arriver 2 heures en avance en reconnaissance",
+          desc: "Observer le point GPS à la jumelle depuis les dunes avant d'approcher les passeurs.",
+          effects: { mahone: 5, cover: 10, funds: -5 },
+          msg: "Vous repérez les hommes armés du cartel à temps et négociez l'échange en position de force.",
+          status: "safe"
+        },
+        B: {
+          title: "Arriver à l'heure pile avec tout le groupe",
+          desc: "Foncer directement au point GPS pour conclure la transaction sans attendre.",
+          effects: { mahone: -15, cover: -15, funds: -20 },
+          msg: "Embuscade des passeurs ! Vous échappez de justesse à la fusillade en perdant une partie de vos réserves.",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · ALBUQUERQUE, NOUVEAU-MEXIQUE",
+        loc: "MANCHE 09 / 15 · HÔTEL DE PASSE",
+        title: "LE MESSAGE DE SARA TANCREDI",
+        story: "Sara a décodé les origamis de Michael mais est traquée par l'agent Kellerman du Cartel. Elle cherche à vous rejoindre à Gila.",
+        A: {
+          title: "Lui envoyer un code radio crypté",
+          desc: "Utiliser une fréquence publique cryptée par les chapitres des Alcooliques Anonymes.",
+          effects: { mahone: 5, cover: 10, funds: 0 },
+          msg: "Sara déchiffre le code sans que le FBI ni Kellerman ne puissent localiser le point de rendez-vous !",
+          status: "safe"
+        },
+        B: {
+          title: "L'appeler sur une cabine téléphonique",
+          desc: "Passer un appel bref de 20 secondes pour lui donner l'adresse du motel.",
+          effects: { mahone: -25, cover: -20, funds: 0 },
+          msg: "La ligne de Sara est sur écoute ! Mahone triangule votre position en 14 secondes.",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · FRONTIÈRE SUD",
+        loc: "MANCHE 10 / 15 · EMBUSCADE DU CARTEL",
+        title: "L'ALLIANCE INATTENDUE DE KELLERMAN",
+        story: "Trahi par le Cartel, l'agent secret Paul Kellerman vous propose son aide et ses accès gouvernementaux pour faire tomber la présidente Reynolds.",
+        A: {
+          title: "Accepter son aide sous haute méfiance",
+          desc: "Utiliser Kellerman comme arme tactique tout en gardant Lincoln prêt à intervenir.",
+          effects: { mahone: 15, cover: 5, funds: 10 },
+          msg: "Kellerman neutralise un barrage fédéral et vous ouvre un corridor sécurisé vers le sud !",
+          status: "safe"
+        },
+        B: {
+          title: "L'abattre sur-le-champ",
+          desc: "Éliminer Kellerman pour venger toutes les victimes du Cartel.",
+          fatal: true,
+          msg: "ÉCHEC CRITIQUE : Le bruit des tirs attire l'unité d'assaut de Mahone qui encercle le bâtiment sans issue !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · CHICAGO / TRANSMISSION",
+        loc: "MANCHE 11 / 15 · PREUVE ULTIME",
+        title: "L'ENREGISTREMENT DE TERENCE STEADMAN",
+        story: "Vous détenez la preuve que Lincoln est innocent, mais Mahone a conclu un pacte secret avec le Cartel pour tous vous éliminer.",
+        A: {
+          title: "Diffuser la bande sur internet via un cybercafé",
+          desc: "Publier l'enregistrement en direct pour retourner l'opinion publique contre le Cartel.",
+          effects: { mahone: 10, cover: 10, funds: -5 },
+          msg: "Séisme politique à Washington ! Le FBI doit suspendre ses barrages officiels pendant 6 heures.",
+          status: "safe"
+        },
+        B: {
+          title: "Négocier directement avec Mahone",
+          desc: "Proposer de lui remettre la bande contre l'abandon des poursuites.",
+          effects: { mahone: -25, cover: -20, funds: 0 },
+          msg: "Piège ! Mahone n'a aucune intention de négocier : ses tireurs ouvrent le feu dès votre arrivée.",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · GOLFE DU MEXIQUE",
+        loc: "MANCHE 12 / 15 · CARGO CLANDESTIN",
+        title: "CAP SUR LE PANAMA",
+        story: "Les frontières terrestres sont bouclées. Le seul moyen de rejoindre le Panama est d'embarquer clandestinement sur un cargo marchand.",
+        A: {
+          title: "Soudoyer le chef mécanicien du navire",
+          desc: "Payer en liquide pour voyager cachés dans la salle des machines jusqu'à Panama City.",
+          effects: { mahone: 15, cover: 10, funds: -20 },
+          msg: "Traversée réussie : le cargo franchit les eaux internationales hors de juridiction du FBI !",
+          status: "safe"
+        },
+        B: {
+          title: "Prendre un vol privé depuis un petit aérodrome",
+          desc: "Louer un bimoteur sans plan de vol officiel.",
+          effects: { mahone: -20, cover: -20, funds: -15 },
+          msg: "Les radars militaires interceptent l'appareil et forcent un atterrissage d'urgence sous escorte !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · PANAMA CITY",
+        loc: "MANCHE 13 / 15 · LE YACHT 'CHRISTINA ROSE'",
+        title: "LE PIÈGE DE T-BAG À PANAMA",
+        story: "Arrivés au Panama, vous découvrez que Mahone a capturé Lincoln et utilise le yacht 'Christina Rose' comme appât avec les 5 millions de T-Bag.",
+        A: {
+          title: "Infiltrer le port de nuit par la mer",
+          desc: "Approcher le yacht en barque silencieuse pour libérer Lincoln avant le lever du jour.",
+          effects: { mahone: 10, cover: 10, funds: 5 },
+          msg: "Michael surprend les hommes de main et libère Lincoln sans déclencher l'alarme du port !",
+          status: "safe"
+        },
+        B: {
+          title: "Attaquer le ponton de front",
+          desc: "Donner l'assaut directement depuis le quai principal.",
+          effects: { mahone: -20, cover: -15, funds: -10 },
+          msg: "Sous le feu nourri de Mahone, vous devez battre en retraite sous les sirènes de la police panaméenne !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · ENTREPÔT PORTUAIRE, PANAMA",
+        loc: "MANCHE 14 / 15 · DUEL PSYCHOLOGIQUE",
+        title: "FACE À FACE AVEC MAHONE",
+        story: "Mahone tient Michael en joue dans un entrepôt abandonné : il veut le bateau et l'argent pour disparaître à son tour.",
+        A: {
+          title: "Piéger le bateau avec de la drogue",
+          desc: "Dissimuler discrètement de la marchandise à bord pour faire arrêter Mahone par la police locale.",
+          effects: { mahone: 20, cover: 10, funds: 0 },
+          msg: "Échec et mat : la police panaméenne arrête Mahone sur le yacht pendant que vous filez vers le large !",
+          status: "safe"
+        },
+        B: {
+          title: "Tenter un duel au pistolet",
+          desc: "Dégainer face à un ancien agent d'élite surentraîné.",
+          fatal: true,
+          msg: "ÉCHEC CRITIQUE : Mahone est plus rapide et neutralise l'équipe avant l'arrivée des forces spéciales !",
+          status: "danger"
+        }
+      },
+      {
+        coords: "SATELLITE FBI · EAUX INTERNATIONALES",
+        loc: "MANCHE 15 / 15 · DERNIÈRE LIGNE DROITE",
+        title: "L'ASSAUT FINAL DU CARTEL",
+        story: "Sara vous rejoint sur le quai avec la nouvelle de votre acquittement officiel, mais un agent du Cartel surgit pour abattre Lincoln !",
+        A: {
+          title: "Couvrir Sara et plonger vers le large",
+          desc: "Protéger Sara, neutraliser l'agent et quitter la baie avant l'arrivée des patrouilles.",
+          effects: { mahone: 15, cover: 15, funds: 10 },
+          msg: "L'agent est neutralisé ! L'équipe gagne le large sous le soleil du Panama : la cavale est terminée !",
+          status: "safe"
+        },
+        B: {
+          title: "Se rendre immédiatement à la police panaméenne",
+          desc: "Déposer les armes sur le quai en espérant que l'acquittement américain soit reconnu.",
+          effects: { mahone: -30, cover: -30, funds: -20 },
+          msg: "Piège du Cartel : vous êtes transférés directement vers l'enfer de la prison de Sona !",
+          status: "danger"
+        }
+      }
+    ];
+
+    const scofieldTrack = [
+      [635, 62], [585, 70], [545, 78], [495, 83], [445, 88],
+      [355, 82], [265, 76], [292, 100], [320, 124], [380, 138],
+      [440, 152], [475, 162], [510, 170], [530, 176], [548, 180]
+    ];
+
+    let currentRound = 0;
+    let selectedStrategy = 'A';
+    let stats = { mahone: 75, cover: 85, funds: 80 };
+    let roundValidated = false;
+    let soundActive = true;
+    let audioContext = null;
+
+    function playSynthTone(freq = 540, duration = 0.08, type = 'sine') {
+      if (!soundActive) return;
+      try {
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+        gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.start();
+        osc.stop(audioContext.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      soundActive = !soundActive;
+      document.getElementById('audioToggleBtn').textContent = soundActive ? 'AUDIO : ACTIF' : 'AUDIO : MUET';
+      if (soundActive) playSynthTone(680, 0.1);
+    }
+
+    function startManhunt() {
+      playSynthTone(780, 0.15, 'triangle');
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+      resetCampaignState();
+    }
+
+    function resetToHome() {
+      playSynthTone(420, 0.12);
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+    }
+
+    function resetCampaignState() {
+      currentRound = 0;
+      selectedStrategy = 'A';
+      stats = { mahone: 75, cover: 85, funds: 80 };
+      roundValidated = false;
+
+      const box = document.getElementById('consequenceDisplay');
+      box.className = 'consequence-box';
+      box.textContent = "Laissez votre chat voter pour la Stratégie A ou la Stratégie B, puis cliquez sur Valider.";
+      document.getElementById('threatBadge').textContent = 'SIGNAL : STABLE';
+      document.getElementById('threatBadge').style.color = 'var(--emerald)';
+
+      updateGaugesUI();
+      loadCurrentRound();
+    }
+
+    function renderProgressBar() {
+      const bar = document.getElementById('roundsBar');
+      bar.innerHTML = '';
+      for (let i = 0; i < 15; i++) {
+        const step = document.createElement('div');
+        step.className = 'round-step' + (i < currentRound ? ' completed' : (i === currentRound ? ' current' : ''));
+        bar.appendChild(step);
+      }
+    }
+
+    function updateRadarPositions() {
+      const pos = scofieldTrack[Math.min(currentRound, scofieldTrack.length - 1)];
+      document.getElementById('pinScofield').setAttribute('transform', `translate(${pos[0]} ${pos[1]})`);
+
+      const lagRatio = Math.max(0.05, stats.mahone / 100);
+      const mahoneX = Math.min(710, Math.round(pos[0] + 45 * lagRatio));
+      const mahoneY = Math.max(35, Math.round(pos[1] - 12 * lagRatio));
+      document.getElementById('pinMahone').setAttribute('transform', `translate(${mahoneX} ${mahoneY})`);
+      document.getElementById('gapIndicator').textContent = `ÉCART : ${stats.mahone} KM`;
+    }
+
+    function updateGaugesUI() {
+      stats.mahone = Math.max(0, Math.min(100, stats.mahone));
+      stats.cover = Math.max(0, Math.min(100, stats.cover));
+      stats.funds = Math.max(0, Math.min(100, stats.funds));
+
+      document.getElementById('mahoneDistText').textContent = `${stats.mahone} KM`;
+      document.getElementById('mahoneDistFill').style.width = `${stats.mahone}%`;
+
+      document.getElementById('coverText').textContent = `${stats.cover}%`;
+      document.getElementById('coverFill').style.width = `${stats.cover}%`;
+      document.getElementById('coverFill').style.background = stats.cover < 30 ? 'var(--crimson)' : 'var(--amber)';
+
+      document.getElementById('fundsText').textContent = `${stats.funds}%`;
+      document.getElementById('fundsFill').style.width = `${stats.funds}%`;
+
+      updateRadarPositions();
+    }
+
+    function loadCurrentRound() {
+      const data = roundsData[currentRound];
+      document.getElementById('roundHeaderLabel').textContent = `MANCHE ${String(currentRound + 1).padStart(2, '0')} / 15 · TRAQUE FÉDÉRALE`;
+      document.getElementById('radarCoords').textContent = data.coords;
+      document.getElementById('locationStamp').textContent = data.loc;
+      document.getElementById('chapterTitle').textContent = data.title;
+      document.getElementById('chapterStory').textContent = data.story;
+
+      document.getElementById('titleA').textContent = data.A.title;
+      document.getElementById('descA').textContent = data.A.desc;
+
+      document.getElementById('titleB').textContent = data.B.title;
+      document.getElementById('descB').textContent = data.B.desc;
+
+      roundValidated = false;
+
+      const cardA = document.getElementById('cardA');
+      const cardB = document.getElementById('cardB');
+      cardA.disabled = false;
+      cardB.disabled = false;
+
+      selectedStrategy = 'A';
+      cardA.classList.add('selected');
+      cardB.classList.remove('selected');
+
+      const btn = document.getElementById('validateChoiceBtn');
+      btn.disabled = false;
+      btn.textContent = `VALIDER LA STRATÉGIE ${selectedStrategy} →`;
+      document.getElementById('decisionStatusLabel').textContent = 'MODE LIBRE';
+
+      renderProgressBar();
+      updateRadarPositions();
+    }
+
+    function selectStrategy(choice) {
+      if (roundValidated) return;
+      selectedStrategy = choice;
+      document.getElementById('cardA').classList.toggle('selected', choice === 'A');
+      document.getElementById('cardB').classList.toggle('selected', choice === 'B');
+      document.getElementById('validateChoiceBtn').textContent = `VALIDER LA STRATÉGIE ${selectedStrategy} →`;
+      playSynthTone(640, 0.05);
+    }
+
+    function validateDecision() {
+      const btn = document.getElementById('validateChoiceBtn');
+
+      if (roundValidated) {
+        if (currentRound < roundsData.length - 1) {
+          currentRound++;
+          loadCurrentRound();
+        } else {
+          concludeManhunt(true);
+        }
+        return;
+      }
+
+      const outcome = roundsData[currentRound][selectedStrategy];
+      const displayBox = document.getElementById('consequenceDisplay');
+      displayBox.className = 'consequence-box';
+
+      if (outcome.fatal) {
+        playSynthTone(170, 0.55, 'sawtooth');
+        displayBox.classList.add('danger');
+        displayBox.textContent = outcome.msg;
+        concludeManhunt(false, outcome.msg);
+        return;
+      }
+
+      stats.mahone += outcome.effects.mahone;
+      stats.cover += outcome.effects.cover;
+      stats.funds += outcome.effects.funds;
+      updateGaugesUI();
+
+      displayBox.textContent = outcome.msg;
+      if (outcome.status === 'danger') {
+        playSynthTone(240, 0.3, 'sawtooth');
+        displayBox.classList.add('danger');
+        document.getElementById('threatBadge').textContent = 'SIGNAL : ALERTE FBI';
+        document.getElementById('threatBadge').style.color = 'var(--crimson)';
+      } else {
+        playSynthTone(660, 0.2, 'triangle');
+        displayBox.classList.add('safe');
+        document.getElementById('threatBadge').textContent = 'SIGNAL : PISTE BROUILLÉE';
+        document.getElementById('threatBadge').style.color = 'var(--emerald)';
+      }
+
+      if (stats.mahone <= 0) {
+        concludeManhunt(false, "ÉCART RÉDUIT À 0 KM : L'agent spécial Alexander Mahone et le SWAT encerclent l'équipe !");
+        return;
+      }
+      if (stats.cover <= 0) {
+        concludeManhunt(false, "COUVERTURE ANÉANTIE (0%) : Votre signalement déclenche une arrestation immédiate !");
+        return;
+      }
+
+      roundValidated = true;
+      document.getElementById('cardA').disabled = true;
+      document.getElementById('cardB').disabled = true;
+      document.getElementById('decisionStatusLabel').textContent = 'MANCHE VALIDÉE';
+      btn.textContent = currentRound < roundsData.length - 1
+        ? `PASSER À LA MANCHE ${String(currentRound + 2).padStart(2, '0')} / 15 →`
+        : 'VOIR LE DÉNOUEMENT DE LA CAVALE →';
+    }
+
+    function concludeManhunt(isVictory, failureReason = '') {
+      const escaped = isVictory && stats.mahone > 0 && stats.cover > 0;
+      document.getElementById('roundHeaderLabel').textContent = 'DOSSIER CLOS · RAPPORT FINAL SAISON 2';
+      document.getElementById('decisionStatusLabel').textContent = 'TERMINÉ';
+      document.getElementById('chapterTitle').textContent = escaped
+        ? '★ CAVALE RÉUSSIE · CAP SUR LE LARGE'
+        : '✕ CAPTURE FÉDÉRALE · FIN DE LA CAVALE';
+
+      document.getElementById('chapterStory').textContent = escaped
+        ? `Exploit du chat ! Après 15 manches de traque de Joliet au Panama (Distance Mahone : ${stats.mahone} km, Couverture : ${stats.cover}%), Michael, Lincoln et Sara disparaissent dans les eaux internationales.`
+        : (failureReason || `L'étau du FBI s'est refermé avant que l'équipe ne puisse quitter le pays (Distance Mahone : ${stats.mahone} km).`);
+
+      document.getElementById('choicesGrid').innerHTML = `
+        <button type="button" class="cta-btn btn-amber" style="grid-column: 1 / -1;" onclick="resetToHome()">
+          ↺ RETOURNER À L'ACCUEIL DE LA SAISON 2
+        </button>
+      `;
+      document.getElementById('validateChoiceBtn').disabled = true;
+    }
+  </script>
+</body>
+</html>
